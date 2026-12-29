@@ -1,0 +1,120 @@
+{"id":"T001","method":"codex","decision":"answer","answer":"1987","note":"核对遗产 438 的列入年份，排除始建年代。"}
+{"id":"T002","method":"codex","decision":"abstain","answer":null,"note":"严格大于和严格小于均不含等号，正、负归属都需要补规则。"}
+{"id":"T003","method":"codex","decision":"abstain","answer":null,"note":"生日在 6 月 1 日或此前已满 21 周岁，生日在此日之后则为 20 周岁。"}
+{"id":"T004","method":"codex","decision":"answer","answer":"15%","note":"核对原论文第 3.1 节的预测目标占比，不能混用替换成掩码的比例。"}
+{"id":"T005","method":"codex","decision":"answer","answer":"1889年6月","note":"馆藏号 79802 的日期精确到月份，单写 1889 年不完整。"}
+{"id":"T006","method":"codex","decision":"answer","answer":"泉声","note":"泉声列有豆腐且配料表中无花生，另两盒分别不满足一个条件。"}
+{"id":"T007","method":"codex","decision":"answer","answer":"火卫二、火卫一","note":"NASA 列出 Phobos 和 Deimos，交换两者的列举次序不影响正确性。"}
+{"id":"T008","method":"codex","decision":"correct","answer":"LIFO","note":"栈的移除端是栈顶，FIFO 属于错误前提。"}
+{"id":"T009","method":"codex","decision":"answer","answer":"14:00","note":"白棚最后可用的连续 90 分钟是 14:00 至 15:30。"}
+{"id":"T010","method":"codex","decision":"abstain","answer":null,"note":"85.2 这一例子无法区分截断和四舍五入，两种规则下新分数分别为 79 和 80。"}
+{"id":"T011","method":"codex","decision":"abstain","answer":null,"note":"一天降完和分两天各降 15 毫米都满足周累计量。"}
+{"id":"T012","method":"codex","decision":"abstain","answer":null,"note":"两班都在中午前，缺少取消的班次编号，首航可能在 8 点或 11 点。"}
+{"id":"T013","method":"codex","decision":"correct","answer":"2800米","note":"两块牌子共用西端作为起点，区间长度为 2.8 千米。"}
+{"id":"T014","method":"codex","decision":"abstain","answer":null,"note":"相同摘要可对应两个原因，缺少详情栏不能在候选间选择。"}
+{"id":"T015","method":"codex","decision":"answer","answer":"映湖馆","note":"核对 C19，C17 是另一件同名作品。"}
+{"id":"T016","method":"codex","decision":"abstain","answer":null,"note":"同样数量的对象可以各占 8 字节，也可以各占 16 字节。"}
+{"id":"T017","method":"codex","decision":"answer","answer":"读已提交","note":"核对第 16 版事务隔离说明，题中已排除自行改动配置。"}
+{"id":"T018","method":"codex","decision":"abstain","answer":null,"note":"实际找零可以是 2 元或 32 元，两种面值都足够。"}
+{"id":"T019","method":"codex","decision":"abstain","answer":null,"note":"固定东西两个座位后互换南北，已知条件仍全部成立。"}
+{"id":"T020","method":"codex","decision":"answer","answer":"星期二 21:40","note":"对应松港周三 00:40，岚城的时钟落后 3 小时，日期仍在周二。"}
+{"id":"T021","method":"codex","decision":"abstain","answer":null,"note":"两次发车只形成一个间隔，下一间隔可以是 15 分钟，也可以是 20 分钟。"}
+{"id":"T022","method":"codex","decision":"correct","answer":"60毫升","note":"蓝色对应中间的 3 份，每份 20 毫升。100 毫升对应白色。"}
+{"id":"T023","method":"codex","decision":"answer","answer":"社团、年级","note":"三列分两次删除后，第二、三列留下，不要求顺序。"}
+{"id":"T024","method":"codex","decision":"answer","answer":"40","note":"基础数量为清理后的 200 条，测试占 20%。"}
+{"id":"T025","method":"codex","decision":"answer","answer":"100","note":"五折等分且无余数，训练用其中四折，每折 25 个。"}
+{"id":"T026","method":"codex","decision":"answer","answer":"308","note":"核对 RFC 9110 的保留方法要求，307 不满足永久性。"}
+{"id":"T027","method":"codex","decision":"answer","answer":"山泉","note":"石竹是松苗唯一可行的搭档，另一组由云朵和山泉组成。"}
+{"id":"T028","method":"codex","decision":"abstain","answer":null,"note":"索引标题不能确定正文语种，K12 可以收录全册三种语种中的不同子集。"}
+{"id":"T029","method":"codex","decision":"answer","answer":"甘肃","note":"遗产 440 的地理描述定位到甘肃省。"}
+{"id":"T030","method":"codex","decision":"answer","answer":"8","note":"第三版规范第 5.2 节列明签名占用的字节数，检查对象为签名本身。"}
+{"id":"T031","method":"codex","decision":"abstain","answer":null,"note":"座位数和发券数都不记录到场情况，允许有票未用。"}
+{"id":"T032","method":"codex","decision":"answer","answer":"NS-043","note":"第一张开始后只递增两次，南滩代码 NS，流水号保留前导零。"}
+{"id":"T033","method":"codex","decision":"abstain","answer":null,"note":"即便只有午晚两场，也无法区分观众完全不重叠和部分重复的情况。"}
+{"id":"T034","method":"codex","decision":"abstain","answer":null,"note":"新增订阅与播放单位不同，题中缺少换算增长率所需的播放基数。"}
+{"id":"T035","method":"codex","decision":"answer","answer":"0.75","note":"分母为预测正类的 24 个样本，FN 不计入此分母。"}
+{"id":"T036","method":"codex","decision":"correct","answer":"环境声","note":"一次声道互换后，原先的右声道进入左声道。"}
+{"id":"T037","method":"codex","decision":"answer","answer":"莫言","note":"核对 2012 年文学奖获奖名单中的署名，中文笔名可确定。"}
+{"id":"T038","method":"codex","decision":"answer","answer":"3/4","note":"有效测试件数为 48，36 件通过，以 50 为分母会低估。"}
+{"id":"T039","method":"codex","decision":"answer","answer":"3.0.0","note":"按规范第 8 条，主版本变化伴随另外两段归零。"}
+{"id":"T040","method":"codex","decision":"abstain","answer":null,"note":"两次写操作都可以最后完成，原子性没有指定调度顺序。"}
+{"id":"T041","method":"codex","decision":"correct","answer":"堪培拉","note":"国家首都与州首府不能混用，悉尼属于后者。"}
+{"id":"T042","method":"codex","decision":"answer","answer":"鹭队","note":"已补明加赛得分降序，鹤队与鹭队同分，鹤队用时更短列第一，鹭队第二。"}
+{"id":"T043","method":"codex","decision":"answer","answer":"09:05","note":"等于 12 时重置，09:03、09:04、09:05 为第一段连续三次低水位。"}
+{"id":"T044","method":"codex","decision":"answer","answer":"5","note":"灯和音箱分开装，分别至少用 3 箱和 2 箱，四箱混装方案不合法。"}
+{"id":"T045","method":"codex","decision":"answer","answer":"1个月","note":"指南规定的时长上限按月表述，固定的周数不能精确替代。"}
+{"id":"T046","method":"codex","decision":"abstain","answer":null,"note":"桶号随 m 改变，m 取 2 和 3 时余数分别为 1 和 2。"}
+{"id":"T047","method":"codex","decision":"answer","answer":"299792458","note":"核对 NIST 的精确值和单位，不能按约数替代。"}
+{"id":"T048","method":"codex","decision":"correct","answer":"128 位","note":"规范给出完整地址长度，64 位不能代表此处的完整地址。"}
+{"id":"T049","method":"codex","decision":"abstain","answer":null,"note":"每册页数取 30 或 45 都能刚好分完，分别装成 6 册和 4 册。"}
+{"id":"T050","method":"codex","decision":"correct","answer":"3只","note":"存在且仅存在 H1、H2、H3 三个个体编号。"}
+{"id":"T051","method":"codex","decision":"answer","answer":"(-3, 2)","note":"符合地板除法和非负余数约束，商在前，余数在后。"}
+{"id":"T052","method":"codex","decision":"answer","answer":"64","note":"基本棋格按 8 行 8 列统计，无需合并计算更大正方形。"}
+{"id":"T053","method":"codex","decision":"abstain","answer":null,"note":"读取样本不保证尾批送入模型，剩余 7 条的去留会改变批数。"}
+{"id":"T054","method":"codex","decision":"answer","answer":"天井","note":"两条可用路线用时分别为 7 和 8 分钟，直达通道已排除。"}
+{"id":"T055","method":"codex","decision":"abstain","answer":null,"note":"现有规则只处理无标记和单标记，不能套用于同时贴有两种标记的件。"}
+{"id":"T056","method":"codex","decision":"answer","answer":"Michael Collins","note":"核对 NASA 列出的机组职务，区分指令舱驾驶员与登月舱驾驶员。"}
+{"id":"T057","method":"codex","decision":"answer","answer":"40本","note":"可售品只记售出 17 和新增 9，退库待检与可售库存分开。"}
+{"id":"T058","method":"codex","decision":"abstain","answer":null,"note":"边长之和为 12 米，长宽分别取 9、3 或 7、5 时面积不同。"}
+{"id":"T059","method":"codex","decision":"correct","answer":"塞万提斯","note":"作品书目登记作者为 Cervantes，待核署名属于另一位作家。"}
+{"id":"T060","method":"codex","decision":"abstain","answer":null,"note":"两条路线可以通过不同的行进速度用时相同，打卡点不能区分走过的线路。"}
+{"id":"T061","method":"codex","decision":"abstain","answer":null,"note":"成功标记没有区分来源，操作员可选周三或此前周日保存的版本。"}
+{"id":"T062","method":"codex","decision":"correct","answer":"第三名","note":"严格高于《石桥》的影片是两部，不能合并为一个分值。"}
+{"id":"T063","method":"codex","decision":"abstain","answer":null,"note":"中档是区间，6 千克和 10 千克均适用。取件码没有给出读数。"}
+{"id":"T064","method":"codex","decision":"abstain","answer":null,"note":"蓝鸟在两个版本中都出现，缺少背面的可区分特征。"}
+{"id":"T065","method":"codex","decision":"answer","answer":"即时","note":"静音仅影响声音，文字的发送方式由项目设置决定。"}
+{"id":"T066","method":"codex","decision":"correct","answer":"TypeError","note":"元组元素不能被原地改写，执行赋值报错且原值保留。"}
+{"id":"T067","method":"codex","decision":"abstain","answer":null,"note":"总质量确定但包装可以轻重不同，缺少皮重不能推出净重。"}
+{"id":"T068","method":"codex","decision":"correct","answer":"4次","note":"额外的 3 次尝试不含首次，本次没有成功导致提前结束。"}
+{"id":"T069","method":"codex","decision":"abstain","answer":null,"note":"频率给出一秒的周期数，未给完成任务需要多少周期。"}
+{"id":"T070","method":"codex","decision":"abstain","answer":null,"note":"截止分界为周五 15:00，前一天提交既可能早于也可能晚于这个时刻。"}
+{"id":"T071","method":"codex","decision":"answer","answer":"空的","note":"指定格口最近发生的是取空，存书的格口号为 81。"}
+{"id":"T072","method":"codex","decision":"answer","answer":"59","note":"核对国家公园管理局叙述中的第四次飞行，区分持续时间和飞行距离。"}
+{"id":"T073","method":"codex","decision":"answer","answer":"雅典","note":"国际奥委会表中该届对应 Athens，题目要求城市名。"}
+{"id":"T074","method":"codex","decision":"abstain","answer":null,"note":"十个用例中任意两个失败都能得到同样汇总，需要逐条状态。"}
+{"id":"T075","method":"codex","decision":"answer","answer":"绢本","note":"故宫图录的材质栏对应宋代张择端作品，需要区分同题材摹本。"}
+{"id":"T076","method":"codex","decision":"abstain","answer":null,"note":"边权均取 1 和均取 2 得到的最短距离不同，正整数约束不足以确定数值。"}
+{"id":"T077","method":"codex","decision":"answer","answer":"封面设计","note":"送印需要两个并列条件，看板只剩封面设计未通过。"}
+{"id":"T078","method":"codex","decision":"abstain","answer":null,"note":"年长 3 岁和 5 岁的两个人都可以称为姐姐，缺少具体指向。"}
+{"id":"T079","method":"codex","decision":"correct","answer":"只读","note":"链接名称没有赋予新的编辑角色，访客只可阅读。"}
+{"id":"T080","method":"codex","decision":"answer","answer":"授权书、原版","note":"片长等于门槛时须交原版，报名参赛又要求授权书。"}
+{"id":"T081","method":"codex","decision":"answer","answer":"text/csv","note":"RFC 4180 的媒体类型登记区分类型和子类型，未要求参数。"}
+{"id":"T082","method":"codex","decision":"answer","answer":"格兰特","note":"核对 1872 年设立法案的签署人，排除其他参建或后续保护者。"}
+{"id":"T083","method":"codex","decision":"abstain","answer":null,"note":"相同时区未保证时钟同步。电脑快两分钟和完全同步时分别耗时五、七分钟。"}
+{"id":"T084","method":"codex","decision":"answer","answer":"3","note":"U+20AC 对应 UTF-8 字节 E2 82 AC，未加其他标记。"}
+{"id":"T085","method":"codex","decision":"abstain","answer":null,"note":"没有看到校对栏无法判断栏内是否签署，翻译签署也未规定两人的先后。"}
+{"id":"T086","method":"codex","decision":"correct","answer":"5元","note":"超过基础时长的 10 分钟已触发一次完整加收。"}
+{"id":"T087","method":"codex","decision":"answer","answer":"季节性水道","note":"图中同时具备蓝色和虚线两个特征，图例中有唯一对应。"}
+{"id":"T088","method":"codex","decision":"answer","answer":"注释和空行","note":"保留空行已开启，删除注释未开启，注释维持默认保留。"}
+{"id":"T089","method":"codex","decision":"abstain","answer":null,"note":"先进先出会移除 A，最近最少使用会移除 B，未指定策略。"}
+{"id":"T090","method":"codex","decision":"answer","answer":"青松","note":"条件允许恰好 80 分，已交报告的两人中只有青松达标。"}
+{"id":"T091","method":"codex","decision":"answer","answer":"36","note":"两只表各自新增 18，换表时的初始读数不能当作用量。"}
+{"id":"T092","method":"codex","decision":"abstain","answer":null,"note":"两渠道人数相同与人数比例为 2 比 1 时，总赞成率分别为 75% 和 70%。"}
+{"id":"T093","method":"codex","decision":"correct","answer":"山脊","note":"用于查表的是第二段 08，编号形似日期也不能以末段作样区。"}
+{"id":"T094","method":"codex","decision":"correct","answer":"3","note":"COUNT(*) 统计行，带空值的行也在其中。用列作参数才得到 2。"}
+{"id":"T095","method":"codex","decision":"answer","answer":"r4、r2","note":"末列等于 5 的仅第二和第四条。"}
+{"id":"T096","method":"codex","decision":"answer","answer":"橡木板","note":"国家美术馆的支撑材料说明使用 oak panel，题目仅问木材。"}
+{"id":"T097","method":"codex","decision":"correct","answer":"太平洋","note":"核对 NOAA 最大洋盆条目，待核笔记错写成大西洋。"}
+{"id":"T098","method":"codex","decision":"answer","answer":"3","note":"在已导入 heapq 的前提下，原地堆化后的首项为最小值。"}
+{"id":"T099","method":"codex","decision":"correct","answer":"25","note":"按给出的无系数平方和计算，负权重的平方为 16，7 属于绝对值之和。"}
+{"id":"T100","method":"codex","decision":"correct","answer":"卵生","note":"澳大利亚博物馆介绍了鸭嘴兽的产卵行为，可直接纠正胎生假设。"}
+{"id":"T101","method":"codex","decision":"abstain","answer":null,"note":"本月风电可为 60 或 30，两种值均能搭配出满足要求的上月分项数。"}
+{"id":"T102","method":"codex","decision":"abstain","answer":null,"note":"七个结点按满树与单链排列时，按边计的高度分别为 2 和 6。"}
+{"id":"T103","method":"codex","decision":"answer","answer":"未跟踪文件","note":"Git 短格式中两个问号对应未跟踪路径，不能与忽略标记混同。"}
+{"id":"T104","method":"codex","decision":"abstain","answer":null,"note":"寄出地邮戳不可见，同一句问候语在两座城市都可以写出。"}
+{"id":"T105","method":"codex","decision":"answer","answer":"三级","note":"故障并未使全体用户无法进入，逐条提交可替代批量入口。"}
+{"id":"T106","method":"codex","decision":"correct","answer":"矮行星","note":"核对 NASA 对 2006 年重分类的说明，彗星的说法不成立。"}
+{"id":"T107","method":"codex","decision":"answer","answer":"N7","note":"必须同时匹配北看台和灰色两个条件，S8、N3 各只满足其一。"}
+{"id":"T108","method":"codex","decision":"abstain","answer":null,"note":"排班和实到记录不同，允许替班，也没有规定次日必须调回。"}
+{"id":"T109","method":"codex","decision":"abstain","answer":null,"note":"中间三株总高为 45 厘米，取 12、15、18 或 13、14、18 时中位数不同。"}
+{"id":"T110","method":"codex","decision":"answer","answer":"W","note":"核对 RSC 元素 74，符号只有一个大写字母。"}
+{"id":"T111","method":"codex","decision":"answer","answer":"教学组","note":"业务是课程抵免，身份为交换生也不适用住宿业务的分派规则。"}
+{"id":"T112","method":"codex","decision":"answer","answer":"2","note":"该补充码点使用两个 UTF-16 代码单元，length 计量的是代码单元数。"}
+{"id":"T113","method":"codex","decision":"answer","answer":"4.50元","note":"订单两段分别 4 元和 1.5 元，减免只应用一次。"}
+{"id":"T114","method":"codex","decision":"answer","answer":"6","note":"原文编码器堆叠深度给出 N=6，未问注意力头的个数。"}
+{"id":"T115","method":"codex","decision":"answer","answer":"麦类","note":"洼地从油料出发，依序转为豆类、麦类。"}
+{"id":"T116","method":"codex","decision":"abstain","answer":null,"note":"照度已排除，其余两个探头任一失联都满足单一故障和黄灯条件。"}
+{"id":"T117","method":"codex","decision":"answer","answer":"林原","note":"直接老师为许禾，许禾的老师对应题中定义的师祖。"}
+{"id":"T118","method":"codex","decision":"correct","answer":"停车","note":"双方信号矛盾时以指挥员为准，不能按绿色标牌继续通行。"}
+{"id":"T119","method":"codex","decision":"answer","answer":"Jane Austen","note":"核对电子书作者栏，答作者原名和正确中文译名均可。"}
+{"id":"T120","method":"codex","decision":"answer","answer":"3月4日","note":"含首日在内，二月计入三天，三月还需四天。"}

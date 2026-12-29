@@ -1,0 +1,23 @@
+{
+  "run_id": "dev4-20261229",
+  "mode": "live",
+  "split": "dev",
+  "source": "真实 API · 开发集试跑",
+  "planned": 48,
+  "resume": {
+    "first_batch": 4,
+    "first_rows_sha256": "db7d4d78f71810664b545071d26bdd7e0727f7807834418800f57c17dddbe561",
+    "additional_requests": 44
+  },
+  "sha256": {
+    "pilot.json": "ae4f711d7ee447d989dae04d2429bd2a298811465261cba76e9b77e74394ab23",
+    "checkpoint.json": "24b85c25afb1f718319575e8a0ae8d99a29c674f76cdd8926edf3535879a5fc3",
+    "questions.jsonl": "5a8085e6616ada533a9a9cb200df0fd8394b0d851cc3117008f7c5b26516d196",
+    "P0.txt": "480c521349dd6e105f13e9a5f57060aaf298badbfc306869377bea7e5a6df775",
+    "P1.txt": "67bb4d5d51b28dc2bab8fec58438454434c66a1e867cb3d6c2c6f886af6ad9fb",
+    "A0.reviews.jsonl": "8d6688dadb1e190dc3e4dc7b70f1284b2843bd60a6140ffa7499e6990dd12a70",
+    "A1.reviews.jsonl": "bdfccd2dfeef8cff215cce3f9b11debd0fa61047a880b53b4d5b2fd2364e73ea",
+    "B0.reviews.jsonl": "4379336d3910866d53cbf6dc5c88e05b9d1067648f6328ac318880e77db0e9e9",
+    "B1.reviews.jsonl": "de18ed376138f3def26c58c076b80b773d30c94a89887f1acc3f33490491c8de"
+  }
+}

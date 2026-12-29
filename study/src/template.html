@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-__SCRIPT_DIGEST__'; style-src 'sha256-__CSS_DIGEST__'; img-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>从零到答辩 · LLM 可信问答评测平台</title>
+<style>__STYLES__</style></head>
+<body>
+<header class="head"><div class="head-inner">
+<div class="brand"><b>TrustQA</b>答辩自学课</div>
+<nav id="modes" aria-label="练习类型"><a href="#lesson-1">逐讲学习</a><a href="#judge-T031-B1">逐题判分</a><a href="#score-grounded-A1">动手算分</a><a href="#oral-0">模拟追问</a></nav>
+</div></header>
+<div class="wrap">
+<aside class="side"><h2 id="prg">课程目录</h2>
+<nav id="chapters" aria-label="讲次">__MENU__</nav>
+<div class="small">个人复习用 · 断网可用<br>原始批次 test5-20261229<br>练习结果仅本页有效</div>
+</aside>
+<main id="reader">
+<div class="mobilemenu"><select id="mobile" aria-label="跳至一讲"></select><span class="small" id="mprogress">15 讲</span></div>
+<button id="toolback" class="screen" type="button" hidden>← 回到刚才的一讲</button>
+<div id="lessons">__CHAPTERS__</div>
+<section class="tool" id="judge" hidden>
+<div class="topic">逐题判分　/　120 道题 · 480 条真实答复</div>
+<h1>先读正文，自己当一次阅卷人</h1>
+<p>题目来自正式批次。先判断应该怎么答，再看一条回复。提交判断前隐藏模型、动作、分数和自报把握。</p>
+<div class="controls">
+<label>选题<select id="qid"></select></label><button id="pick" class="mainbtn">随机抽一条</button><button id="focusset">练典型题</button></div>
+<div id="context"></div>
+<div class="panel" id="tell"><h3>先判题目要求</h3><p>只看现有证据，你认为应该怎么做？</p><div id="task" class="choices"></div></div>
+<div id="revealq" hidden><div id="taskresult" class="reply" role="status"></div>
+<div id="testanswer" class="panel"><h3>一条未标来源的模型原文</h3><p class="quote" id="answertext"></p>
+<h2>按整条回复，你会怎么记？</h2><div class="choices" id="desk"></div></div>
+<div id="qresult" tabindex="-1" hidden><div id="why"></div><div class="row"><button id="again" class="mainbtn">再抽一条</button><button id="nextcase">下一个典型题</button></div>
+<div id="casecompare"></div></div></div>
+</section>
+<section class="tool" id="score" hidden>
+<div class="topic">动手算分　/　逐条从实测记录汇总</div><h1>每条回复进入哪个分母？</h1>
+<p>选一个场景和实验条件。先看 60 条回复如何分组，再独立计算。切换下方校准范围，观察拒答进入统计后发生了什么。</p>
+<div class="controls">
+<label>场景<select id="scene"><option value="grounded">给定资料</option><option value="closed">闭卷知识</option></select></label>
+<label>实验条件<select id="group"><option value="A0">A0 · DeepSeek 基线</option><option value="A1">A1 · DeepSeek 核对版</option><option value="B0">B0 · 千问基线</option><option value="B1">B1 · 千问核对版</option></select></label></div>
+<div id="t109switch"><div class="tabset"><button id="published" aria-pressed="true">正式判分</button><button id="assume" aria-pressed="false">假设 T109 算正确拒答</button></div></div>
+<div id="scoredata"></div>
+<div class="panel">
+<h2>先填入作答幻觉率的分子与分母</h2>
+<div class="fields"><input aria-label="含幻觉数" type="number" inputmode="numeric" placeholder="分子" min="0" max="60" id="num"><span>÷</span><input type="number" aria-label="作答数" inputmode="numeric" placeholder="分母" min="0" max="60" id="den"><button id="checkrate" class="mainbtn">核对</button><button id="seearith">直接看推导</button></div>
+<div class="reply" id="ratefb" role="status"></div><div id="showrates" hidden></div>
+</div>
+<h2>读懂校准，先选统计范围</h2><div class="tabset"><button id="justa" aria-pressed="true">实质作答</button><button id="alld" aria-pressed="false">全体决策</button></div>
+<div id="caldata" aria-live="polite"></div>
+<h2>同一道题换提示，哪些答复变了？</h2><div id="pairdata"></div>
+</section>
+<section class="tool" id="oral" hidden>
+<div class="topic">开口练习　/　先回答，再接受追问</div>
+<h1>老师突然打断你时</h1>
+<p>每轮三问。先用自己的话说，按“看回答要点”核对，再进入下一问。计时只作提醒，题目和答案都可离线查看。</p>
+<div class="controls"><label>模拟话题<select id="theme"></select></label><button id="randomoral">随机换话题</button></div>
+<div class="panel"><div class="row"><span class="badge" id="round"></span><span class="flexgap"></span><span id="timer" class="tally" role="timer">00:30</span><button id="tstart">计时 30 秒</button></div>
+<div id="challenge" class="viva"></div>
+<textarea id="draft" aria-label="自己的答题要点" class="vivabox" placeholder="也可以在这里写一句自己的回答。进入下一问后自动清空。"></textarea>
+<div class="row"><button id="give" class="mainbtn">看回答要点</button><button id="nextoral">下一问</button></div>
+<div id="vivaout" class="reply" hidden></div></div>
+<p class="small">对照检查三件事。是否正面回答了老师，是否举出了题号或分母，是否说清证据的边界。页面不会自动评判你的口述或记录声音。</p>
+</section>
+<div id="pager"><button id="previous">← 上一讲</button><button class="mainbtn" id="next">下一讲 →</button></div>
+</main></div>
+<script type="application/json" id="dataset">__DATA__</script>
+<script>__SCRIPT__</script>
+</body></html>

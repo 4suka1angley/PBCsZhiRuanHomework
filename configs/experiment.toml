@@ -1,0 +1,19 @@
+# 仅用于已冻结的正式评测，四个条件共用一份请求与费用限额。
+run_id = "test5-20261229"
+split = "test"
+sample_seed = 20261229
+budget_cny = "3.19"
+max_requests = 528
+max_retries = 1
+timeout_seconds = 45
+max_output_tokens = 256
+temperature = 0
+
+[models]
+A = "deepseek-flash"
+B = "qwen-flash"
+
+[frozen]
+questions = "552094aa55bfcc5d6c64164a7fb74e2b9279f1352083c73df11334cb7de6f945"
+P0 = "480c521349dd6e105f13e9a5f57060aaf298badbfc306869377bea7e5a6df775"
+P1 = "67bb4d5d51b28dc2bab8fec58438454434c66a1e867cb3d6c2c6f886af6ad9fb"

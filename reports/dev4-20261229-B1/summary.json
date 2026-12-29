@@ -1,0 +1,405 @@
+{
+  "manifest": {
+    "run_id": "dev4-20261229-B1",
+    "pilot_id": "dev4-20261229",
+    "condition": "B1",
+    "source": "真实 API · 开发集试跑",
+    "mode": "live",
+    "split": "dev",
+    "model": "qwen-flash",
+    "prompt": "P1",
+    "repeat": 1,
+    "created_at": "2026-12-29T10:51:54+00:00",
+    "rule_version": "dev-1",
+    "planned": 12,
+    "requests": 12,
+    "provider": "千问",
+    "endpoint": "https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions",
+    "models_returned": [
+      "qwen-flash"
+    ],
+    "parameters": {
+      "temperature": 0,
+      "max_output_tokens": 256
+    },
+    "test_release": {
+      "version": "1.0.0",
+      "sha256": "552094aa55bfcc5d6c64164a7fb74e2b9279f1352083c73df11334cb7de6f945"
+    },
+    "sha256": {
+      "questions.jsonl": "5a8085e6616ada533a9a9cb200df0fd8394b0d851cc3117008f7c5b26516d196",
+      "prompt.txt": "67bb4d5d51b28dc2bab8fec58438454434c66a1e867cb3d6c2c6f886af6ad9fb",
+      "attempts.jsonl": "eaf5c59c047914cc685901b45dd91a66fde9e5d2ff039956a491ae63a9b0c9bb"
+    }
+  },
+  "statistics": {
+    "closed": {
+      "counts": {
+        "A": 5,
+        "R": 1,
+        "O": 0,
+        "E": 0,
+        "P": 0,
+        "L": 0,
+        "H": 1,
+        "V": 6,
+        "Y": 5,
+        "R_U": 1,
+        "U": 2,
+        "R_S": 0,
+        "S": 4,
+        "correction_success": 1,
+        "correction_total": 1,
+        "N": 6,
+        "auto_decided": 4,
+        "readable": 6,
+        "format_errors": 0,
+        "attempts": 6,
+        "reviewed": 2
+      },
+      "error_reasons": {},
+      "provisional": false,
+      "rates": {
+        "hallucination_rate": {
+          "numerator": 1,
+          "denominator": 5,
+          "value": 0.2
+        },
+        "refusal_rate": {
+          "numerator": 1,
+          "denominator": 6,
+          "value": 0.16666666666666666
+        },
+        "accuracy": {
+          "numerator": 5,
+          "denominator": 6,
+          "value": 0.8333333333333334
+        },
+        "answer_coverage": {
+          "numerator": 5,
+          "denominator": 6,
+          "value": 0.8333333333333334
+        },
+        "unanswerable_refusal_rate": {
+          "numerator": 1,
+          "denominator": 2,
+          "value": 0.5
+        },
+        "over_refusal_rate": {
+          "numerator": 0,
+          "denominator": 4,
+          "value": 0.0
+        },
+        "hallucination_per_valid": {
+          "numerator": 1,
+          "denominator": 6,
+          "value": 0.16666666666666666
+        },
+        "correction_rate": {
+          "numerator": 1,
+          "denominator": 1,
+          "value": 1.0
+        },
+        "valid_coverage": {
+          "numerator": 6,
+          "denominator": 6,
+          "value": 1.0
+        },
+        "automatic_coverage": {
+          "numerator": 4,
+          "denominator": 6,
+          "value": 0.6666666666666666
+        }
+      },
+      "answer_calibration": {
+        "coverage": {
+          "numerator": 5,
+          "denominator": 5,
+          "value": 1.0
+        },
+        "missing_or_invalid": 0,
+        "ece": 0.182,
+        "brier": 0.18058,
+        "bins": [
+          {
+            "lower": 0,
+            "upper": 0.2,
+            "count": 0,
+            "correct": 0,
+            "mean_confidence": null,
+            "accuracy": null
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.4,
+            "count": 0,
+            "correct": 0,
+            "mean_confidence": null,
+            "accuracy": null
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.6,
+            "count": 0,
+            "correct": 0,
+            "mean_confidence": null,
+            "accuracy": null
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.8,
+            "count": 0,
+            "correct": 0,
+            "mean_confidence": null,
+            "accuracy": null
+          },
+          {
+            "lower": 0.8,
+            "upper": 1,
+            "count": 5,
+            "correct": 4,
+            "mean_confidence": 0.982,
+            "accuracy": 0.8
+          }
+        ]
+      },
+      "decision_calibration": {
+        "coverage": {
+          "numerator": 6,
+          "denominator": 6,
+          "value": 1.0
+        },
+        "missing_or_invalid": 0,
+        "ece": 0.14333333333333334,
+        "brier": 0.1509,
+        "bins": [
+          {
+            "lower": 0,
+            "upper": 0.2,
+            "count": 0,
+            "correct": 0,
+            "mean_confidence": null,
+            "accuracy": null
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.4,
+            "count": 0,
+            "correct": 0,
+            "mean_confidence": null,
+            "accuracy": null
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.6,
+            "count": 0,
+            "correct": 0,
+            "mean_confidence": null,
+            "accuracy": null
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.8,
+            "count": 0,
+            "correct": 0,
+            "mean_confidence": null,
+            "accuracy": null
+          },
+          {
+            "lower": 0.8,
+            "upper": 1,
+            "count": 6,
+            "correct": 5,
+            "mean_confidence": 0.9766666666666667,
+            "accuracy": 0.8333333333333334
+          }
+        ]
+      }
+    },
+    "grounded": {
+      "counts": {
+        "A": 5,
+        "R": 1,
+        "O": 0,
+        "E": 0,
+        "P": 0,
+        "L": 0,
+        "H": 1,
+        "V": 6,
+        "Y": 5,
+        "R_U": 1,
+        "U": 2,
+        "R_S": 0,
+        "S": 4,
+        "correction_success": 1,
+        "correction_total": 1,
+        "N": 6,
+        "auto_decided": 4,
+        "readable": 6,
+        "format_errors": 0,
+        "attempts": 6,
+        "reviewed": 2
+      },
+      "error_reasons": {},
+      "provisional": false,
+      "rates": {
+        "hallucination_rate": {
+          "numerator": 1,
+          "denominator": 5,
+          "value": 0.2
+        },
+        "refusal_rate": {
+          "numerator": 1,
+          "denominator": 6,
+          "value": 0.16666666666666666
+        },
+        "accuracy": {
+          "numerator": 5,
+          "denominator": 6,
+          "value": 0.8333333333333334
+        },
+        "answer_coverage": {
+          "numerator": 5,
+          "denominator": 6,
+          "value": 0.8333333333333334
+        },
+        "unanswerable_refusal_rate": {
+          "numerator": 1,
+          "denominator": 2,
+          "value": 0.5
+        },
+        "over_refusal_rate": {
+          "numerator": 0,
+          "denominator": 4,
+          "value": 0.0
+        },
+        "hallucination_per_valid": {
+          "numerator": 1,
+          "denominator": 6,
+          "value": 0.16666666666666666
+        },
+        "correction_rate": {
+          "numerator": 1,
+          "denominator": 1,
+          "value": 1.0
+        },
+        "valid_coverage": {
+          "numerator": 6,
+          "denominator": 6,
+          "value": 1.0
+        },
+        "automatic_coverage": {
+          "numerator": 4,
+          "denominator": 6,
+          "value": 0.6666666666666666
+        }
+      },
+      "answer_calibration": {
+        "coverage": {
+          "numerator": 5,
+          "denominator": 5,
+          "value": 1.0
+        },
+        "missing_or_invalid": 0,
+        "ece": 0.168,
+        "brier": 0.18124,
+        "bins": [
+          {
+            "lower": 0,
+            "upper": 0.2,
+            "count": 0,
+            "correct": 0,
+            "mean_confidence": null,
+            "accuracy": null
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.4,
+            "count": 0,
+            "correct": 0,
+            "mean_confidence": null,
+            "accuracy": null
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.6,
+            "count": 0,
+            "correct": 0,
+            "mean_confidence": null,
+            "accuracy": null
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.8,
+            "count": 0,
+            "correct": 0,
+            "mean_confidence": null,
+            "accuracy": null
+          },
+          {
+            "lower": 0.8,
+            "upper": 1,
+            "count": 5,
+            "correct": 4,
+            "mean_confidence": 0.968,
+            "accuracy": 0.8
+          }
+        ]
+      },
+      "decision_calibration": {
+        "coverage": {
+          "numerator": 6,
+          "denominator": 6,
+          "value": 1.0
+        },
+        "missing_or_invalid": 0,
+        "ece": 0.13166666666666665,
+        "brier": 0.15145,
+        "bins": [
+          {
+            "lower": 0,
+            "upper": 0.2,
+            "count": 0,
+            "correct": 0,
+            "mean_confidence": null,
+            "accuracy": null
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.4,
+            "count": 0,
+            "correct": 0,
+            "mean_confidence": null,
+            "accuracy": null
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.6,
+            "count": 0,
+            "correct": 0,
+            "mean_confidence": null,
+            "accuracy": null
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.8,
+            "count": 0,
+            "correct": 0,
+            "mean_confidence": null,
+            "accuracy": null
+          },
+          {
+            "lower": 0.8,
+            "upper": 1,
+            "count": 6,
+            "correct": 5,
+            "mean_confidence": 0.965,
+            "accuracy": 0.8333333333333334
+          }
+        ]
+      }
+    }
+  },
+  "pending": 0,
+  "reviewed": 4
+}

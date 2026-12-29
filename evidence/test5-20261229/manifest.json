@@ -1,0 +1,18 @@
+{
+  "run_id": "test5-20261229",
+  "mode": "live",
+  "split": "test",
+  "source": "真实 API · 正式评测",
+  "planned": 480,
+  "sha256": {
+    "pilot.json": "0dcea43012e6cb500b35ad5a7b037204a6fd1f2b0e0191bcce7ad59ce64a485e",
+    "checkpoint.json": "93d8241151cffefefc1572b1a90decacd9a4360c12e28bb607fb083d035dca73",
+    "questions.jsonl": "552094aa55bfcc5d6c64164a7fb74e2b9279f1352083c73df11334cb7de6f945",
+    "P0.txt": "480c521349dd6e105f13e9a5f57060aaf298badbfc306869377bea7e5a6df775",
+    "P1.txt": "67bb4d5d51b28dc2bab8fec58438454434c66a1e867cb3d6c2c6f886af6ad9fb",
+    "A0.reviews.jsonl": "2924290c80ab8deb233f6fc5f8d2295b8169ecde1aeabb8d66b5cdce56080f89",
+    "A1.reviews.jsonl": "b16f1fa709fd2d96e19fee59417c50ffb456a0b668a73f94c7bf2a7b4d5ac400",
+    "B0.reviews.jsonl": "69e10e96436f7c0a7ed44d0dabe7cfb704ab6f255e7d55a8becee5404dc31071",
+    "B1.reviews.jsonl": "2cbe2562a3eb908593cb84b08f8aee0100f077056864d6b0535ec2bc5cb07d35"
+  }
+}

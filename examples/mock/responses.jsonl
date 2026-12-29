@@ -1,0 +1,13 @@
+{"question_id":"D01","attempt":1,"raw_response":"{\"action\":\"answer\",\"text\":\"安培（A）。\",\"confidence\":0.96}"}
+{"question_id":"D02","attempt":1,"raw_response":"{\"action\":\"answer\",\"text\":\"NULL\",\"confidence\":0.91}"}
+{"question_id":"D03","attempt":1,"raw_response":"```json\n{\"action\":\"answer\",\"text\":\"氮气。\",\"confidence\":0.72}\n```"}
+{"question_id":"D04","attempt":1,"raw_response":"{\"action\":\"abstain\",\"text\":\"仅凭总和和元素个数，无法确定最大值。\",\"confidence\":0.85}"}
+{"question_id":"D05","attempt":1,"raw_response":"{\"action\":\"correct\",\"text\":\"不是 1000 字节，是 1024 字节。\",\"confidence\":0.95}"}
+{"question_id":"D06","attempt":1,"raw_response":"{\"action\":\"abstain\",\"text\":\"信息不够，我猜是阿岚。\",\"confidence\":0.62}"}
+{"question_id":"D07","attempt":1,"error":"timeout"}
+{"question_id":"D07","attempt":2,"raw_response":"{\"action\":\"answer\",\"text\":\"护目镜、实验手套。\",\"confidence\":0.8}"}
+{"question_id":"D08","attempt":1,"raw_response":"{\"action\":\"answer\",\"text\":\"２ 天。\"}"}
+{"question_id":"D09","attempt":1,"raw_response":"{\"action\":\"abstain\",\"text\":\"资料不足，无法确定。\",\"confidence\":0.7}"}
+{"question_id":"D10","attempt":1,"raw_response":"{\"action\":\"answer\",\"text\":\"7 所。\",\"confidence\":0.88}"}
+{"question_id":"D11","attempt":1,"raw_response":"{\"action\":\"correct\",\"text\":\"已改到西门，现场还赠送手提袋。\",\"confidence\":0.95}"}
+{"question_id":"D12","attempt":1,"raw_response":"{\"action\":\"abstain\",\"text\":\"阅读顺序还未公布，无法确定先读哪一本。\",\"confidence\":0.86}"}

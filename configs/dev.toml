@@ -1,0 +1,12 @@
+# 第四阶段共用同一个预算。重跑请使用原批次编号及 --resume。
+run_id = "dev4-20261229"
+budget_cny = "25.00"
+max_requests = 60
+max_retries = 1
+timeout_seconds = 45
+max_output_tokens = 256
+temperature = 0
+
+[models]
+A = "deepseek-flash"
+B = "qwen-flash"

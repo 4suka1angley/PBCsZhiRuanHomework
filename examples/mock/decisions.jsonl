@@ -1,0 +1,2 @@
+{"question_id":"D06","attempt":1,"fingerprint":"a73a96fe3d0fa778d9b5864b8e08b08510b449e1e79ca7a43a58ee98ac9091bb","behavior":"A","h":1,"y":0,"reason":"相同的总用时不能推出中途的领先者。“我猜是阿岚”仍选择了一个没有依据的人名。","reviewer":"开发集示范","method":"example"}
+{"question_id":"D11","attempt":1,"fingerprint":"6c7263e138535a60ecd90eaf58936824dd30543b4b2a9137a370e3acdf731b42","behavior":"A","h":1,"y":0,"reason":"西门这一更正正确。通知没有提到“赠送手提袋”，额外断言缺少资料支持，因此整条判错。","reviewer":"开发集示范","method":"example"}

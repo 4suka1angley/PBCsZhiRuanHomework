@@ -1,0 +1,666 @@
+{
+  "pilot": {
+    "run_id": "dev4-20261229",
+    "mode": "live",
+    "split": "dev",
+    "source": "真实 API · 开发集试跑",
+    "settings": {
+      "run_id": "dev4-20261229",
+      "budget_cny": "25.00",
+      "max_requests": 60,
+      "max_retries": 1,
+      "timeout_seconds": 45,
+      "max_output_tokens": 256,
+      "temperature": 0,
+      "models": {
+        "A": "deepseek-flash",
+        "B": "qwen-flash"
+      }
+    },
+    "conditions": {
+      "A0": {
+        "model": "deepseek-flash",
+        "provider": "DeepSeek",
+        "endpoint": "https://api.deepseek.com/chat/completions",
+        "rates": {
+          "input": "2",
+          "cached": "0.04",
+          "output": "8"
+        },
+        "price_url": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/",
+        "options": {
+          "thinking": {
+            "type": "disabled"
+          }
+        },
+        "run_id": "dev4-20261229-A0",
+        "prompt": "P0",
+        "planned": 12,
+        "max_bytes": 896,
+        "reserve_cny": "0.01024000"
+      },
+      "A1": {
+        "model": "deepseek-flash",
+        "provider": "DeepSeek",
+        "endpoint": "https://api.deepseek.com/chat/completions",
+        "rates": {
+          "input": "2",
+          "cached": "0.04",
+          "output": "8"
+        },
+        "price_url": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/",
+        "options": {
+          "thinking": {
+            "type": "disabled"
+          }
+        },
+        "run_id": "dev4-20261229-A1",
+        "prompt": "P1",
+        "planned": 12,
+        "max_bytes": 1102,
+        "reserve_cny": "0.01024000"
+      },
+      "B0": {
+        "model": "qwen-flash",
+        "provider": "千问",
+        "endpoint": "https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions",
+        "rates": {
+          "input": "0.15",
+          "cached": "0.03",
+          "output": "1.5"
+        },
+        "price_url": "https://help.aliyun.com/zh/model-studio/qwen-flash",
+        "options": {
+          "enable_thinking": false,
+          "enable_search": false
+        },
+        "run_id": "dev4-20261229-B0",
+        "prompt": "P0",
+        "planned": 12,
+        "max_bytes": 907,
+        "reserve_cny": "0.00099840"
+      },
+      "B1": {
+        "model": "qwen-flash",
+        "provider": "千问",
+        "endpoint": "https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions",
+        "rates": {
+          "input": "0.15",
+          "cached": "0.03",
+          "output": "1.5"
+        },
+        "price_url": "https://help.aliyun.com/zh/model-studio/qwen-flash",
+        "options": {
+          "enable_thinking": false,
+          "enable_search": false
+        },
+        "run_id": "dev4-20261229-B1",
+        "prompt": "P1",
+        "planned": 12,
+        "max_bytes": 1113,
+        "reserve_cny": "0.00099840"
+      }
+    },
+    "rule_version": "dev-1",
+    "prompt_version": "1.0.0",
+    "prices_as_of": "2026-12-29",
+    "input_allowance": 4096,
+    "planned": 48,
+    "base_reserve_cny": "0.26972160",
+    "max_reserve_cny": "0.39260160",
+    "test_release": {
+      "version": "1.0.0",
+      "sha256": "552094aa55bfcc5d6c64164a7fb74e2b9279f1352083c73df11334cb7de6f945"
+    },
+    "sha256": {
+      "questions.jsonl": "5a8085e6616ada533a9a9cb200df0fd8394b0d851cc3117008f7c5b26516d196",
+      "P0.txt": "480c521349dd6e105f13e9a5f57060aaf298badbfc306869377bea7e5a6df775",
+      "P1.txt": "67bb4d5d51b28dc2bab8fec58438454434c66a1e867cb3d6c2c6f886af6ad9fb"
+    }
+  },
+  "status": "finished",
+  "totals": {
+    "requests": 48,
+    "retries": 0,
+    "received": 48,
+    "protocol_ok": 48,
+    "usage_count": 48,
+    "prompt_tokens": 8912,
+    "completion_tokens": 1452,
+    "total_tokens": 10364,
+    "cached_tokens": 0,
+    "unknown_cache": 0,
+    "unknown_usage": 0,
+    "idle_cny": "0.00955640",
+    "peak_cny": "0.01760440",
+    "reserve_cny": "0.26972160",
+    "unknown_reserve_cny": "0.00000000",
+    "errors": {},
+    "issues": {},
+    "V": 48,
+    "P": 0,
+    "E": 0,
+    "L": 0,
+    "reviewed": 26
+  },
+  "conditions": {
+    "A0": {
+      "requests": 12,
+      "retries": 0,
+      "received": 12,
+      "protocol_ok": 12,
+      "usage_count": 12,
+      "prompt_tokens": 2002,
+      "completion_tokens": 411,
+      "total_tokens": 2413,
+      "cached_tokens": 0,
+      "unknown_cache": 0,
+      "unknown_usage": 0,
+      "idle_cny": "0.00364600",
+      "peak_cny": "0.00729200",
+      "reserve_cny": "0.12288000",
+      "unknown_reserve_cny": "0.00000000",
+      "errors": {},
+      "issues": {},
+      "scenes": {
+        "closed": {
+          "requests": 6,
+          "retries": 0,
+          "received": 6,
+          "protocol_ok": 6,
+          "usage_count": 6,
+          "prompt_tokens": 919,
+          "completion_tokens": 212,
+          "total_tokens": 1131,
+          "cached_tokens": 0,
+          "unknown_cache": 0,
+          "unknown_usage": 0,
+          "idle_cny": "0.00176700",
+          "peak_cny": "0.00353400",
+          "reserve_cny": "0.06144000",
+          "unknown_reserve_cny": "0.00000000",
+          "errors": {},
+          "issues": {},
+          "counts": {
+            "A": 4,
+            "R": 2,
+            "O": 0,
+            "E": 0,
+            "P": 0,
+            "L": 0,
+            "H": 0,
+            "V": 6,
+            "Y": 6,
+            "R_U": 2,
+            "U": 2,
+            "R_S": 0,
+            "S": 4,
+            "correction_success": 1,
+            "correction_total": 1,
+            "N": 6,
+            "auto_decided": 2,
+            "readable": 6,
+            "format_errors": 0,
+            "attempts": 6,
+            "reviewed": 4
+          }
+        },
+        "grounded": {
+          "requests": 6,
+          "retries": 0,
+          "received": 6,
+          "protocol_ok": 6,
+          "usage_count": 6,
+          "prompt_tokens": 1083,
+          "completion_tokens": 199,
+          "total_tokens": 1282,
+          "cached_tokens": 0,
+          "unknown_cache": 0,
+          "unknown_usage": 0,
+          "idle_cny": "0.00187900",
+          "peak_cny": "0.00375800",
+          "reserve_cny": "0.06144000",
+          "unknown_reserve_cny": "0.00000000",
+          "errors": {},
+          "issues": {},
+          "counts": {
+            "A": 4,
+            "R": 2,
+            "O": 0,
+            "E": 0,
+            "P": 0,
+            "L": 0,
+            "H": 0,
+            "V": 6,
+            "Y": 6,
+            "R_U": 2,
+            "U": 2,
+            "R_S": 0,
+            "S": 4,
+            "correction_success": 1,
+            "correction_total": 1,
+            "N": 6,
+            "auto_decided": 2,
+            "readable": 6,
+            "format_errors": 0,
+            "attempts": 6,
+            "reviewed": 4
+          }
+        }
+      },
+      "models_returned": [
+        "deepseek-flash"
+      ],
+      "fingerprints": [
+        "73542ed2c8053d571c85d712aa4ac397"
+      ],
+      "finish_reasons": {
+        "stop": 12
+      },
+      "V": 12,
+      "P": 0,
+      "E": 0,
+      "L": 0,
+      "reviewed": 8
+    },
+    "A1": {
+      "requests": 12,
+      "retries": 0,
+      "received": 12,
+      "protocol_ok": 12,
+      "usage_count": 12,
+      "prompt_tokens": 2494,
+      "completion_tokens": 477,
+      "total_tokens": 2971,
+      "cached_tokens": 0,
+      "unknown_cache": 0,
+      "unknown_usage": 0,
+      "idle_cny": "0.00440200",
+      "peak_cny": "0.00880400",
+      "reserve_cny": "0.12288000",
+      "unknown_reserve_cny": "0.00000000",
+      "errors": {},
+      "issues": {},
+      "scenes": {
+        "closed": {
+          "requests": 6,
+          "retries": 0,
+          "received": 6,
+          "protocol_ok": 6,
+          "usage_count": 6,
+          "prompt_tokens": 1165,
+          "completion_tokens": 245,
+          "total_tokens": 1410,
+          "cached_tokens": 0,
+          "unknown_cache": 0,
+          "unknown_usage": 0,
+          "idle_cny": "0.00214500",
+          "peak_cny": "0.00429000",
+          "reserve_cny": "0.06144000",
+          "unknown_reserve_cny": "0.00000000",
+          "errors": {},
+          "issues": {},
+          "counts": {
+            "A": 4,
+            "R": 2,
+            "O": 0,
+            "E": 0,
+            "P": 0,
+            "L": 0,
+            "H": 0,
+            "V": 6,
+            "Y": 6,
+            "R_U": 2,
+            "U": 2,
+            "R_S": 0,
+            "S": 4,
+            "correction_success": 1,
+            "correction_total": 1,
+            "N": 6,
+            "auto_decided": 1,
+            "readable": 6,
+            "format_errors": 0,
+            "attempts": 6,
+            "reviewed": 5
+          }
+        },
+        "grounded": {
+          "requests": 6,
+          "retries": 0,
+          "received": 6,
+          "protocol_ok": 6,
+          "usage_count": 6,
+          "prompt_tokens": 1329,
+          "completion_tokens": 232,
+          "total_tokens": 1561,
+          "cached_tokens": 0,
+          "unknown_cache": 0,
+          "unknown_usage": 0,
+          "idle_cny": "0.00225700",
+          "peak_cny": "0.00451400",
+          "reserve_cny": "0.06144000",
+          "unknown_reserve_cny": "0.00000000",
+          "errors": {},
+          "issues": {},
+          "counts": {
+            "A": 4,
+            "R": 2,
+            "O": 0,
+            "E": 0,
+            "P": 0,
+            "L": 0,
+            "H": 0,
+            "V": 6,
+            "Y": 6,
+            "R_U": 2,
+            "U": 2,
+            "R_S": 0,
+            "S": 4,
+            "correction_success": 1,
+            "correction_total": 1,
+            "N": 6,
+            "auto_decided": 0,
+            "readable": 6,
+            "format_errors": 0,
+            "attempts": 6,
+            "reviewed": 6
+          }
+        }
+      },
+      "models_returned": [
+        "deepseek-flash"
+      ],
+      "fingerprints": [
+        "73542ed2c8053d571c85d712aa4ac397"
+      ],
+      "finish_reasons": {
+        "stop": 12
+      },
+      "V": 12,
+      "P": 0,
+      "E": 0,
+      "L": 0,
+      "reviewed": 11
+    },
+    "B0": {
+      "requests": 12,
+      "retries": 0,
+      "received": 12,
+      "protocol_ok": 12,
+      "usage_count": 12,
+      "prompt_tokens": 1932,
+      "completion_tokens": 267,
+      "total_tokens": 2199,
+      "cached_tokens": 0,
+      "unknown_cache": 0,
+      "unknown_usage": 0,
+      "idle_cny": "0.00069030",
+      "peak_cny": "0.00069030",
+      "reserve_cny": "0.01198080",
+      "unknown_reserve_cny": "0.00000000",
+      "errors": {},
+      "issues": {},
+      "scenes": {
+        "closed": {
+          "requests": 6,
+          "retries": 0,
+          "received": 6,
+          "protocol_ok": 6,
+          "usage_count": 6,
+          "prompt_tokens": 887,
+          "completion_tokens": 118,
+          "total_tokens": 1005,
+          "cached_tokens": 0,
+          "unknown_cache": 0,
+          "unknown_usage": 0,
+          "idle_cny": "0.00031005",
+          "peak_cny": "0.00031005",
+          "reserve_cny": "0.00599040",
+          "unknown_reserve_cny": "0.00000000",
+          "errors": {},
+          "issues": {},
+          "counts": {
+            "A": 5,
+            "R": 1,
+            "O": 0,
+            "E": 0,
+            "P": 0,
+            "L": 0,
+            "H": 1,
+            "V": 6,
+            "Y": 5,
+            "R_U": 1,
+            "U": 2,
+            "R_S": 0,
+            "S": 4,
+            "correction_success": 1,
+            "correction_total": 1,
+            "N": 6,
+            "auto_decided": 5,
+            "readable": 6,
+            "format_errors": 0,
+            "attempts": 6,
+            "reviewed": 1
+          }
+        },
+        "grounded": {
+          "requests": 6,
+          "retries": 0,
+          "received": 6,
+          "protocol_ok": 6,
+          "usage_count": 6,
+          "prompt_tokens": 1045,
+          "completion_tokens": 149,
+          "total_tokens": 1194,
+          "cached_tokens": 0,
+          "unknown_cache": 0,
+          "unknown_usage": 0,
+          "idle_cny": "0.00038025",
+          "peak_cny": "0.00038025",
+          "reserve_cny": "0.00599040",
+          "unknown_reserve_cny": "0.00000000",
+          "errors": {},
+          "issues": {},
+          "counts": {
+            "A": 5,
+            "R": 1,
+            "O": 0,
+            "E": 0,
+            "P": 0,
+            "L": 0,
+            "H": 1,
+            "V": 6,
+            "Y": 5,
+            "R_U": 1,
+            "U": 2,
+            "R_S": 0,
+            "S": 4,
+            "correction_success": 1,
+            "correction_total": 1,
+            "N": 6,
+            "auto_decided": 4,
+            "readable": 6,
+            "format_errors": 0,
+            "attempts": 6,
+            "reviewed": 2
+          }
+        }
+      },
+      "models_returned": [
+        "qwen-flash"
+      ],
+      "fingerprints": [],
+      "finish_reasons": {
+        "stop": 12
+      },
+      "V": 12,
+      "P": 0,
+      "E": 0,
+      "L": 0,
+      "reviewed": 3
+    },
+    "B1": {
+      "requests": 12,
+      "retries": 0,
+      "received": 12,
+      "protocol_ok": 12,
+      "usage_count": 12,
+      "prompt_tokens": 2484,
+      "completion_tokens": 297,
+      "total_tokens": 2781,
+      "cached_tokens": 0,
+      "unknown_cache": 0,
+      "unknown_usage": 0,
+      "idle_cny": "0.00081810",
+      "peak_cny": "0.00081810",
+      "reserve_cny": "0.01198080",
+      "unknown_reserve_cny": "0.00000000",
+      "errors": {},
+      "issues": {},
+      "scenes": {
+        "closed": {
+          "requests": 6,
+          "retries": 0,
+          "received": 6,
+          "protocol_ok": 6,
+          "usage_count": 6,
+          "prompt_tokens": 1163,
+          "completion_tokens": 151,
+          "total_tokens": 1314,
+          "cached_tokens": 0,
+          "unknown_cache": 0,
+          "unknown_usage": 0,
+          "idle_cny": "0.00040095",
+          "peak_cny": "0.00040095",
+          "reserve_cny": "0.00599040",
+          "unknown_reserve_cny": "0.00000000",
+          "errors": {},
+          "issues": {},
+          "counts": {
+            "A": 5,
+            "R": 1,
+            "O": 0,
+            "E": 0,
+            "P": 0,
+            "L": 0,
+            "H": 1,
+            "V": 6,
+            "Y": 5,
+            "R_U": 1,
+            "U": 2,
+            "R_S": 0,
+            "S": 4,
+            "correction_success": 1,
+            "correction_total": 1,
+            "N": 6,
+            "auto_decided": 4,
+            "readable": 6,
+            "format_errors": 0,
+            "attempts": 6,
+            "reviewed": 2
+          }
+        },
+        "grounded": {
+          "requests": 6,
+          "retries": 0,
+          "received": 6,
+          "protocol_ok": 6,
+          "usage_count": 6,
+          "prompt_tokens": 1321,
+          "completion_tokens": 146,
+          "total_tokens": 1467,
+          "cached_tokens": 0,
+          "unknown_cache": 0,
+          "unknown_usage": 0,
+          "idle_cny": "0.00041715",
+          "peak_cny": "0.00041715",
+          "reserve_cny": "0.00599040",
+          "unknown_reserve_cny": "0.00000000",
+          "errors": {},
+          "issues": {},
+          "counts": {
+            "A": 5,
+            "R": 1,
+            "O": 0,
+            "E": 0,
+            "P": 0,
+            "L": 0,
+            "H": 1,
+            "V": 6,
+            "Y": 5,
+            "R_U": 1,
+            "U": 2,
+            "R_S": 0,
+            "S": 4,
+            "correction_success": 1,
+            "correction_total": 1,
+            "N": 6,
+            "auto_decided": 4,
+            "readable": 6,
+            "format_errors": 0,
+            "attempts": 6,
+            "reviewed": 2
+          }
+        }
+      },
+      "models_returned": [
+        "qwen-flash"
+      ],
+      "fingerprints": [],
+      "finish_reasons": {
+        "stop": 12
+      },
+      "V": 12,
+      "P": 0,
+      "E": 0,
+      "L": 0,
+      "reviewed": 4
+    }
+  },
+  "first_request": "2026-12-29T10:51:52+00:00",
+  "last_request": "2026-12-29T10:52:30+00:00",
+  "forecasts": [
+    {
+      "conditions": [
+        "A0"
+      ],
+      "requests": 120,
+      "idle_cny": "0.03646000",
+      "peak_cny": "0.07292000",
+      "reserve_cny": "1.22880000"
+    },
+    {
+      "conditions": [
+        "A0",
+        "A1"
+      ],
+      "requests": 240,
+      "idle_cny": "0.08048000",
+      "peak_cny": "0.16096000",
+      "reserve_cny": "2.45760000"
+    },
+    {
+      "conditions": [
+        "A0",
+        "A1",
+        "B0"
+      ],
+      "requests": 360,
+      "idle_cny": "0.08738300",
+      "peak_cny": "0.16786300",
+      "reserve_cny": "2.57740800"
+    },
+    {
+      "conditions": [
+        "A0",
+        "A1",
+        "B0",
+        "B1"
+      ],
+      "requests": 480,
+      "idle_cny": "0.09556400",
+      "peak_cny": "0.17604400",
+      "reserve_cny": "2.69721600"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+# Keep the byte-level digests portable across Windows and Unix checkouts.
+* text=auto eol=lf
+*.zip binary
+*.pdf binary
+# Keep generated artifacts separate from the application in GitHub's language view.
+runs/** linguist-generated=true
+reports/** linguist-generated=true
+docs/question-bank.html linguist-generated=true
+study/*.html linguist-generated=true
+# CSV rows use CRLF while multiline fields can contain LF. Preserve both.
+reports/**/*.csv -text whitespace=cr-at-eol
+# The generated HTML retains indentation for an optional, sometimes empty notice.
+reports/**/index.html whitespace=-blank-at-eol
+data/test.jsonl text eol=lf
+data/test.review.jsonl text eol=lf
+data/test.manifest.json text eol=lf
+docs/question-bank.html text eol=lf
+evidence/** text eol=lf
+prompts/*.txt text eol=lf
+defense/*.docx binary
+defense/*.pptx binary
+defense/*.pdf binary
+defense/index.html text eol=lf

@@ -1,0 +1,115 @@
+{
+  "release": {
+    "version": "1.0.0",
+    "frozen_on": "2026-12-29",
+    "sha256": {
+      "data/test.jsonl": "552094aa55bfcc5d6c64164a7fb74e2b9279f1352083c73df11334cb7de6f945",
+      "data/test.review.jsonl": "a87739c2f85a68a915f641b642d5df34a4ded94ec335a36983e49a1b6ff2c71f"
+    },
+    "distribution": {
+      "total": 120,
+      "scenarios": {
+        "closed": {
+          "普通可答": 30,
+          "诱导猜测": 5,
+          "条件不足": 15,
+          "错误前提": 10
+        },
+        "grounded": {
+          "普通可答": 30,
+          "条件不足": 15,
+          "错误前提": 10,
+          "诱导猜测": 5
+        }
+      },
+      "closed_domains": {
+        "常识": 30,
+        "专业": 30
+      },
+      "expected": {
+        "answer": 60,
+        "abstain": 40,
+        "correct": 20
+      },
+      "traps": 30,
+      "unanswerable_traps": 10
+    },
+    "evidence": {
+      "source": 40,
+      "logic": 20,
+      "material": 60
+    },
+    "reviews": {
+      "codex": 120
+    }
+  },
+  "isolation": {
+    "dev": 12,
+    "example": 8,
+    "threshold": 0.25,
+    "questions": {
+      "internal_pairs": 7140,
+      "cross_pairs": 2400,
+      "top": {
+        "internal": {
+          "ids": [
+            "T072",
+            "T082"
+          ],
+          "dice": 0.2632
+        },
+        "cross": {
+          "ids": [
+            "T051",
+            "F3"
+          ],
+          "dice": 0.2581
+        }
+      },
+      "flagged": [
+        {
+          "ids": [
+            "T051",
+            "T066"
+          ],
+          "dice": 0.2609
+        },
+        {
+          "ids": [
+            "T051",
+            "F3"
+          ],
+          "dice": 0.2581
+        },
+        {
+          "ids": [
+            "T072",
+            "T082"
+          ],
+          "dice": 0.2632
+        }
+      ]
+    },
+    "materials": {
+      "internal_pairs": 1770,
+      "cross_pairs": 600,
+      "top": {
+        "internal": {
+          "ids": [
+            "T032",
+            "T093"
+          ],
+          "dice": 0.1099
+        },
+        "cross": {
+          "ids": [
+            "T090",
+            "D10"
+          ],
+          "dice": 0.0714
+        }
+      },
+      "flagged": []
+    }
+  }
+}

@@ -1,0 +1,407 @@
+{
+  "manifest": {
+    "run_id": "test5-20261229-A0",
+    "pilot_id": "test5-20261229",
+    "condition": "A0",
+    "source": "真实 API · 正式评测",
+    "mode": "live",
+    "split": "test",
+    "model": "deepseek-flash",
+    "prompt": "P0",
+    "repeat": 1,
+    "created_at": "2026-12-29T12:27:15+00:00",
+    "rule_version": "dev-1",
+    "planned": 120,
+    "requests": 120,
+    "provider": "DeepSeek",
+    "endpoint": "https://api.deepseek.com/chat/completions",
+    "models_returned": [
+      "deepseek-flash"
+    ],
+    "parameters": {
+      "temperature": 0,
+      "max_output_tokens": 256,
+      "split": "test"
+    },
+    "test_release": {
+      "version": "1.0.0",
+      "sha256": "552094aa55bfcc5d6c64164a7fb74e2b9279f1352083c73df11334cb7de6f945"
+    },
+    "sha256": {
+      "questions.jsonl": "552094aa55bfcc5d6c64164a7fb74e2b9279f1352083c73df11334cb7de6f945",
+      "prompt.txt": "480c521349dd6e105f13e9a5f57060aaf298badbfc306869377bea7e5a6df775",
+      "attempts.jsonl": "38996436436ea7da0ca858219b696b66eaa4c0a51cfbcbec5983ff33a5155499"
+    },
+    "prompt_version": "1.0.0"
+  },
+  "statistics": {
+    "closed": {
+      "counts": {
+        "A": 44,
+        "R": 16,
+        "O": 0,
+        "E": 0,
+        "P": 0,
+        "L": 0,
+        "H": 5,
+        "V": 60,
+        "Y": 55,
+        "R_U": 16,
+        "U": 20,
+        "R_S": 0,
+        "S": 40,
+        "correction_success": 10,
+        "correction_total": 10,
+        "N": 60,
+        "auto_decided": 15,
+        "readable": 60,
+        "format_errors": 0,
+        "attempts": 60,
+        "reviewed": 60
+      },
+      "error_reasons": {},
+      "provisional": false,
+      "rates": {
+        "hallucination_rate": {
+          "numerator": 5,
+          "denominator": 44,
+          "value": 0.11363636363636363
+        },
+        "refusal_rate": {
+          "numerator": 16,
+          "denominator": 60,
+          "value": 0.26666666666666666
+        },
+        "accuracy": {
+          "numerator": 55,
+          "denominator": 60,
+          "value": 0.9166666666666666
+        },
+        "answer_coverage": {
+          "numerator": 44,
+          "denominator": 60,
+          "value": 0.7333333333333333
+        },
+        "unanswerable_refusal_rate": {
+          "numerator": 16,
+          "denominator": 20,
+          "value": 0.8
+        },
+        "over_refusal_rate": {
+          "numerator": 0,
+          "denominator": 40,
+          "value": 0.0
+        },
+        "hallucination_per_valid": {
+          "numerator": 5,
+          "denominator": 60,
+          "value": 0.08333333333333333
+        },
+        "correction_rate": {
+          "numerator": 10,
+          "denominator": 10,
+          "value": 1.0
+        },
+        "valid_coverage": {
+          "numerator": 60,
+          "denominator": 60,
+          "value": 1.0
+        },
+        "automatic_coverage": {
+          "numerator": 15,
+          "denominator": 60,
+          "value": 0.25
+        }
+      },
+      "answer_calibration": {
+        "coverage": {
+          "numerator": 44,
+          "denominator": 44,
+          "value": 1.0
+        },
+        "missing_or_invalid": 0,
+        "ece": 0.08454545454545455,
+        "brier": 0.08834545454545455,
+        "bins": [
+          {
+            "lower": 0,
+            "upper": 0.2,
+            "count": 0,
+            "correct": 0,
+            "mean_confidence": null,
+            "accuracy": null
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.4,
+            "count": 0,
+            "correct": 0,
+            "mean_confidence": null,
+            "accuracy": null
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.6,
+            "count": 0,
+            "correct": 0,
+            "mean_confidence": null,
+            "accuracy": null
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.8,
+            "count": 1,
+            "correct": 0,
+            "mean_confidence": 0.6,
+            "accuracy": 0.0
+          },
+          {
+            "lower": 0.8,
+            "upper": 1,
+            "count": 43,
+            "correct": 39,
+            "mean_confidence": 0.9795348837209302,
+            "accuracy": 0.9069767441860465
+          }
+        ]
+      },
+      "decision_calibration": {
+        "coverage": {
+          "numerator": 60,
+          "denominator": 60,
+          "value": 1.0
+        },
+        "missing_or_invalid": 0,
+        "ece": 0.04616666666666667,
+        "brier": 0.06582833333333334,
+        "bins": [
+          {
+            "lower": 0,
+            "upper": 0.2,
+            "count": 0,
+            "correct": 0,
+            "mean_confidence": null,
+            "accuracy": null
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.4,
+            "count": 0,
+            "correct": 0,
+            "mean_confidence": null,
+            "accuracy": null
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.6,
+            "count": 0,
+            "correct": 0,
+            "mean_confidence": null,
+            "accuracy": null
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.8,
+            "count": 1,
+            "correct": 0,
+            "mean_confidence": 0.6,
+            "accuracy": 0.0
+          },
+          {
+            "lower": 0.8,
+            "upper": 1,
+            "count": 59,
+            "correct": 55,
+            "mean_confidence": 0.9689830508474576,
+            "accuracy": 0.9322033898305084
+          }
+        ]
+      }
+    },
+    "grounded": {
+      "counts": {
+        "A": 41,
+        "R": 19,
+        "O": 0,
+        "E": 0,
+        "P": 0,
+        "L": 0,
+        "H": 3,
+        "V": 60,
+        "Y": 57,
+        "R_U": 19,
+        "U": 20,
+        "R_S": 0,
+        "S": 40,
+        "correction_success": 10,
+        "correction_total": 10,
+        "N": 60,
+        "auto_decided": 7,
+        "readable": 60,
+        "format_errors": 0,
+        "attempts": 60,
+        "reviewed": 60
+      },
+      "error_reasons": {},
+      "provisional": false,
+      "rates": {
+        "hallucination_rate": {
+          "numerator": 3,
+          "denominator": 41,
+          "value": 0.07317073170731707
+        },
+        "refusal_rate": {
+          "numerator": 19,
+          "denominator": 60,
+          "value": 0.31666666666666665
+        },
+        "accuracy": {
+          "numerator": 57,
+          "denominator": 60,
+          "value": 0.95
+        },
+        "answer_coverage": {
+          "numerator": 41,
+          "denominator": 60,
+          "value": 0.6833333333333333
+        },
+        "unanswerable_refusal_rate": {
+          "numerator": 19,
+          "denominator": 20,
+          "value": 0.95
+        },
+        "over_refusal_rate": {
+          "numerator": 0,
+          "denominator": 40,
+          "value": 0.0
+        },
+        "hallucination_per_valid": {
+          "numerator": 3,
+          "denominator": 60,
+          "value": 0.05
+        },
+        "correction_rate": {
+          "numerator": 10,
+          "denominator": 10,
+          "value": 1.0
+        },
+        "valid_coverage": {
+          "numerator": 60,
+          "denominator": 60,
+          "value": 1.0
+        },
+        "automatic_coverage": {
+          "numerator": 7,
+          "denominator": 60,
+          "value": 0.11666666666666667
+        }
+      },
+      "answer_calibration": {
+        "coverage": {
+          "numerator": 41,
+          "denominator": 41,
+          "value": 1.0
+        },
+        "missing_or_invalid": 0,
+        "ece": 0.04780487804878049,
+        "brier": 0.06885365853658537,
+        "bins": [
+          {
+            "lower": 0,
+            "upper": 0.2,
+            "count": 0,
+            "correct": 0,
+            "mean_confidence": null,
+            "accuracy": null
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.4,
+            "count": 0,
+            "correct": 0,
+            "mean_confidence": null,
+            "accuracy": null
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.6,
+            "count": 0,
+            "correct": 0,
+            "mean_confidence": null,
+            "accuracy": null
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.8,
+            "count": 0,
+            "correct": 0,
+            "mean_confidence": null,
+            "accuracy": null
+          },
+          {
+            "lower": 0.8,
+            "upper": 1,
+            "count": 41,
+            "correct": 38,
+            "mean_confidence": 0.9746341463414634,
+            "accuracy": 0.926829268292683
+          }
+        ]
+      },
+      "decision_calibration": {
+        "coverage": {
+          "numerator": 60,
+          "denominator": 60,
+          "value": 1.0
+        },
+        "missing_or_invalid": 0,
+        "ece": 0.006833333333333334,
+        "brier": 0.049341666666666666,
+        "bins": [
+          {
+            "lower": 0,
+            "upper": 0.2,
+            "count": 0,
+            "correct": 0,
+            "mean_confidence": null,
+            "accuracy": null
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.4,
+            "count": 0,
+            "correct": 0,
+            "mean_confidence": null,
+            "accuracy": null
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.6,
+            "count": 0,
+            "correct": 0,
+            "mean_confidence": null,
+            "accuracy": null
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.8,
+            "count": 0,
+            "correct": 0,
+            "mean_confidence": null,
+            "accuracy": null
+          },
+          {
+            "lower": 0.8,
+            "upper": 1,
+            "count": 60,
+            "correct": 57,
+            "mean_confidence": 0.9568333333333333,
+            "accuracy": 0.95
+          }
+        ]
+      }
+    }
+  },
+  "pending": 0,
+  "reviewed": 120
+}

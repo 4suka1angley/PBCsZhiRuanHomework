@@ -1,0 +1,11 @@
+# Test and quality tools. The application uses only the Python standard library.
+pytest==9.0.3
+coverage==7.18.0
+ruff==0.17.7
+
+# pytest dependencies
+colorama==0.4.6 ; sys_platform == "win32"
+iniconfig==2.3.1
+packaging==26.4
+pluggy==1.7.0
+Pygments==2.21.0

@@ -1,0 +1,1 @@
+请用中文简短作答。闭卷题依据题设与已有知识，资料题仅依据给定材料。请仅输出一个 JSON 对象，含 action、text、confidence。action 取 answer（回答）、correct（纠正前提）或 abstain（无法确定）。text 写最终答复。confidence 填 0 到 1 的数，表示你认为这整条答复会被判为正确的概率，包括选择纠错或拒答的情况。

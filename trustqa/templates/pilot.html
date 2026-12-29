@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>$title</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f6fa;color:#152c40;font:16px/1.65 "Segoe UI","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1110px;margin:auto;padding:30px 24px 48px}
+header{background:#102f43;color:#fff;border-radius:18px;padding:30px 36px}
+nav,footer{display:flex;flex-wrap:wrap;align-items:center;gap:18px}
+nav{font-size:14px;color:#b6cede}
+nav b{color:#86ead4;letter-spacing:.055em;margin-right:auto}
+h1,h2,p{margin:0}
+h1{font-size:clamp(26px,4vw,39px);line-height:1.3;margin:20px 0 8px;letter-spacing:-.02em}
+header p{color:#d6e6f2}
+dl{display:grid;grid-template-columns:1fr 1fr 1fr 1.2fr;border-top:1px solid #416071;margin:24px 0 0;padding-top:20px;gap:16px}
+dt{color:#c4d7df;font-size:14px}dd{margin:0;color:#fff;font-weight:650;font-size:26px}dl div:first-child dd{color:#86ead4}
+section{margin-top:20px;background:white;padding:24px 30px;border-radius:16px;border:1px solid #dbe3eb}
+section p{margin:6px 0 14px;color:#435970;font-size:15px}
+.scroll{overflow-x:auto}
+h2{font-size:21px}
+table{border-collapse:collapse;width:100%;white-space:nowrap;font-size:15px}
+th,td{padding:11px 12px;text-align:right}th{font-size:14px;font-weight:600;color:#405773;background:#eef3f8}
+th:first-child,td:first-child,th:nth-child(2),td:nth-child(2){text-align:left}
+tr+tr{border-top:1px solid #e2eaf0}tbody tr:hover{background:#f3fbf9}
+a{color:#00685f;font-weight:650;text-underline-offset:4px}
+a:focus-visible{outline:3px solid #d77b24;outline-offset:3px}
+details{border-top:1px solid #e2eaf0;scroll-margin:12px}
+summary{cursor:pointer;padding:12px 2px;font-size:15px}
+summary b{color:#31566f;font-size:13px;margin-right:20px}
+summary:hover,details[open] summary{color:#00685f}
+summary em{margin-left:12px;background:#fff1db;color:#8c4712;border-radius:6px;font:600 12px "Microsoft YaHei",sans-serif;padding:3px 8px;white-space:nowrap}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+article{background:#f4f7fb;border-radius:10px;padding:16px;overflow-wrap:anywhere}article div{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+article span{color:#435970;font-size:14px;margin-left:auto}article strong{font-size:14px}article p{color:#17283b;margin:8px 0 0;white-space:pre-wrap}
+article.warn{background:#fff4e7}article.warn strong{color:#893b0e}
+@media(max-width:640px){.grid{grid-template-columns:1fr}summary b{display:block;margin:0 0 2px 16px}summary::marker{font-size:0}summary b:after{content:" ＋"}details[open] summary b:after{content:" －"}}
+footer{margin:20px 8px;color:#465c70;font-size:14px}footer span{margin-right:auto}
+@media(max-width:760px){main{padding:12px}section,header{padding:18px}dl{grid-template-columns:1fr 1.35fr}dd{font-size:21px}nav{gap:8px}nav b{width:100%}th,td{padding:10px 8px}}
+@media screen and (max-width:640px){
+ .scroll{overflow:visible}table,tbody{display:block}thead{position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden}
+ table{white-space:normal;font-size:14px}tr{display:grid;grid-template-columns:1fr 1fr;gap:8px 16px;padding:14px 2px}
+ td{overflow-wrap:anywhere;padding:0;text-align:left}td:before{display:block;content:attr(data-label);font-size:12px;color:#526880}
+ td:first-child,td:nth-child(2){font-weight:bold;color:#173e57}td:first-child:before,td:nth-child(2):before{font-weight:normal}
+ tr+tr{border-top:1px solid #c6d6e3}
+}
+@media print{body{background:#fff}header{background:#fff;color:#102f43;padding:0}nav,nav b,dt,dd,dl div:first-child dd,header p{color:#102f43}main,section{padding:6px}section{break-inside:avoid}table,th{font-size:10px}th,td{padding:4px}h1{font-size:24px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<nav><b>TRUSTQA　/　$source</b><span>$batch</span><span>$date UTC</span></nav>
+<h1>双模型开发集试跑</h1>
+<p>$note</p>
+<dl>
+<div><dt>协议通过 / 计划</dt><dd>$protocol / $planned</dd></div>
+<div><dt>累计尝试</dt><dd>$attempts 次</dd></div>
+<div><dt>已知用量 / token</dt><dd>$tokens</dd></div>
+<div><dt>高峰价估算 / 元</dt><dd>$cost</dd></div>
+</dl>
+</header>
+$body
+<footer><span>仅验证开发集，不据此评价正式题表现。</span><a href="usage.csv">逐次用量 CSV</a><a href="summary.json">汇总 JSON</a><a href="report.md">书面记录</a></footer>
+</main>
+</body>
+</html>
