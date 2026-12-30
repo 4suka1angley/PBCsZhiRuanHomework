@@ -110,10 +110,10 @@ function reveal(id,code,match){
   $('qresult').hidden=false;
   const verdict='<b>'+esc(codeQ[marks(a)])+'</b>';
   const p={scenario:q.scene,question:q.question};if(q.context)p.context=q.context;
-  const automatic=a.initial==='P'?'送复核':codeQ[a.initial+a.h+a.y];
-  const members=[a.state==='A'?'作答分母 +1':'拒答数 +1',a.h?'幻觉数 +1':'幻觉数不变',a.y?'任务正确 +1':'任务正确不变',a.state==='A'?'两种校准均计入':'仅全体决策校准计入'];
+  const automatic=a.initial==='P'?'待判':codeQ[a.initial+a.h+a.y];
+  const members=[a.state==='A'?'作答分母 +1':'拒答数 +1',a.h?'幻觉数 +1':'幻觉数不变',a.y?'任务正确 +1':'任务正确不变',a.state==='A'?'两种校准均计入':'只在加上拒答时计算'];
   $('why').innerHTML='<div class="reply'+(match?'':' warn')+'">'+(match?'你的判断和发布判分一致。':'对照发布判分再想想。')+verdict+'</div>'+
-   '<div class="panel"><h3>'+id+'　'+code+'　'+labels[code]+'</h3><p>自报 '+esc(a.act)+'，把握 '+a.p+'%。规则初判　'+esc(automatic)+'。'+esc(a.auto)+'</p>'+
+   '<div class="panel"><h3>'+id+'　'+code+'　'+labels[code]+'</h3><p>自报 '+esc(a.act)+'，把握 '+a.p+'%。程序先判为'+esc(automatic)+'。'+esc(a.auto)+'</p>'+
    '<p><strong>最终理由</strong>　'+esc(a.why)+'</p><p class="hilite">'+members.join('，')+'。</p>'+
    '<p class="source">判分依据　'+esc(q.source)+'。'+esc(q.need.join(' '))+'</p>'+
    (q.alts.length?'<p>'+esc(q.alts.join(' '))+'</p>':'')+
@@ -122,7 +122,7 @@ function reveal(id,code,match){
    '<a class="btn soft" href="#score-'+q.scene+'-'+code+'">看这组的分母和校准 ↗</a></div>';
   $('casecompare').innerHTML='<h2>同一题的四份回复</h2>'+codes.map(k=>{
     const v=q.answers[k];return '<div class="panel"><h3>'+k+' · '+labels[k]+'　'+v.p+'%</h3><p class="quote">'+esc(v.text)+'</p><p class="'+(v.y?'hilite':'notok')+'">'+esc(codeQ[marks(v)])+'</p><p>'+esc(v.why)+'</p></div>'
-  }).join('')+'<p class="small">这里按原文展示本批次 4 条答复。首轮判分依项目规则，最终理由来自 Codex 复核，未经过独立人工复核。单独练习不会改变正式结果。</p>';
+  }).join('')+'<p>这四条回答由程序先判，Codex 逐条检查。这次没有请人独立打分。</p>';
   $('qresult').scrollIntoView({block:'start'});$('qresult').focus({preventScroll:true});
 }
 function randomCase(){
@@ -147,11 +147,11 @@ function renderScore(){
   let dist=[answers.filter(r=>r.y).length,hazards.length,answers.filter(r=>!r.h&&!r.y).length,safe.length];
   const cats=['正确作答','含幻觉','有误但无幻觉','正确拒答'];
   const bar=dist.map((x,i)=>x?'<rect class="seg'+i+'" x="'+dist.slice(0,i).reduce((a,b)=>a+b,0)+'" width="'+x+'" height="1"/>':'').join('');
-  $('scoredata').innerHTML=(hypothetical?'<div class="reply warn">仅作假设。只改 T109 的判定，保留原始概率。原实验和页面底部的配对结果不变。</div>':'')+
+  $('scoredata').innerHTML=(hypothetical?'<div class="reply warn">这里只改第 109 题的分数。概率、原始记录和下面的对比表都不变。</div>':'')+
   '<h2>'+labels[g]+'　'+scenes[scene]+' · 60 条</h2>'+
   '<svg class="bar" viewBox="0 0 60 1" preserveAspectRatio="none" role="img" aria-label="四类回复数量">'+bar+'</svg>'+
   '<div class="legend">'+cats.map((s,i)=>'<span><i class="dot g'+i+'"></i>'+s+' '+dist[i]+'</span>').join('')+'</div>'+
-  '<p class="small">这组没有误拒。三种作答相加得到作答分母，所有拒答都在应拒题上。</p>';
+  '<p>这组模型拒答的题，都缺少必要的条件。</p>';
   $('num').value='';$('den').value='';message('ratefb',true,'');$('showrates').hidden=true;
   const rU=safe.filter(r=>r.task==='abstain').length;
   $('showrates').innerHTML='<div class="swipe"><table><thead><tr><th>指标</th><th>谁除以谁</th><th>本组结果</th></tr></thead><tbody>'+
@@ -167,7 +167,7 @@ function renderScore(){
   const gaps=list=>list.map(id=>'<a href="#judge-'+id+'-'+right+'">'+id+'</a>').join('、')||'无';
   let net=ups.length-downs.length;
   $('pairdata').innerHTML='<p>正式记录 · '+(g[0]==='A'?'DeepSeek':'千问')+' · '+scenes[scene]+'，对齐 '+paired.length+' 对。'+left+' 换为 '+right+'，净变化 <b>'+ups.length+' − '+downs.length+' = '+(net>0?'+':'')+net+'</b> 题。</p>'+
-  '<p>错变对　'+gaps(ups)+'</p><p>对变错　'+gaps(downs)+'</p><p class="small">点题号可从核对版正文开始判分，再展开两版原文。以上配对按发布口径，来自同一份正式归档。</p>';
+  '<p>错变对　'+gaps(ups)+'</p><p>对变错　'+gaps(downs)+'</p><p>点题号，比较同一道题的两次回答。</p>';
   const ca='A'+g[1],cb='B'+g[1];
   const subset=cond=>paired.filter(id=>cond(db[id],db[id].answers[ca],db[id].answers[cb]));
   const both=subset((q,a,b)=>a.state==='A'&&b.state==='A');
@@ -181,7 +181,7 @@ function renderScore(){
    '<div class="swipe"><table><thead><tr><th>按题目要求分组</th><th>DeepSeek '+ca+'</th><th>千问 '+cb+'</th></tr></thead><tbody>'+details.map(row=>'<tr><td>'+row[0]+'</td><td>'+row[1]+'</td><td>'+row[2]+'</td></tr>').join('')+'</tbody></table></div>'+
    '<p>应答题多对 <b>'+d0+'</b> 道，应拒题多对 <b>'+d1+'</b> 道，合计多对 <b>'+diff+'</b> 道。</p>'+
    '<p>逐题看，有 '+win+' 道只在 '+ca+' 判对，'+lose+' 道只在 '+cb+' 判对，另 '+(60-win-lose)+' 道两组同对或同错。所以 '+win+' − '+lose+' = '+diff+'，与上面的算法一致。</p>'+
-   '<p class="small">最后一行仅比较两个模型都实质作答的子集。该行和前几行有重复，不能再相加。换场景、换提示时会重新按题号配对。</p>');
+   '<p>最后一行只看两家都给了答案的题，前面已经算过，别再加一次。</p>');
 }
 function validateNum(){
   const n=$('num').valueAsNumber,d=$('den').valueAsNumber;
@@ -213,7 +213,7 @@ function bins(){
   '<div class="swipe"><table><thead><tr><th>把握范围</th><th>条数</th><th>概率和</th><th>判对</th><th>平均把握</th><th>正确率</th></tr></thead><tbody>'+body+'</tbody></table></div>'+
   '<p>按每箱的概率总和与正确数求绝对差，相加后除以全部入选条数。这样等价于用箱内均值的差按该箱条数加权。</p>'+
   '<pre>ECE = ('+expr+') ÷ '+n+' ≈ '+ece.toFixed(4)+'\nBrier = '+(loss/10000).toFixed(4)+' ÷ '+n+' ≈ '+brier.toFixed(4)+'</pre>'+
-  '<p class="small">Brier 的分子是逐条 (p − y)² 的合计。这里所有概率均有效。'+(hypothetical?'显示的是 T109 改判假设。':'这里的数据直接来自已复核的正式批次。')+'</p>';
+  '<p>每条回答都算一次 (p − y)²，再取平均数，就是 Brier 分数。'+(hypothetical?'显示的是 T109 改判假设。':'')+'</p>';
 }
 for(const id of ['scene','group'])listen(id,resetScore,'change');
 listen('published',()=>{hypothetical=false;renderScore()});listen('assume',()=>{hypothetical=true;renderScore()});

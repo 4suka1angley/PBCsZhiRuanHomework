@@ -208,10 +208,7 @@ def _comparison(plan: dict, questions) -> str:
     for code, c in plan["conditions"].items():
         results = load_records(Path("runs") / c["run_id"] / "results.jsonl", dict)
         lookup[code] = {r["question_id"]: r for r in results}
-    blocks = [
-        '<section id="cases"><h2>同题答复</h2>'
-        "<p>展开题目，查看各组的答复正文和自报置信度。点击组别可查看完整请求、原文和判分记录。</p>"
-    ]
+    blocks = ['<section id="cases"><h2>同一道题，模型怎么答？</h2>']
     for q in questions:
         flags, cards = set(), []
         for code, c in plan["conditions"].items():
@@ -258,7 +255,15 @@ def _render(summary: dict, questions) -> tuple[str, str]:
 
     def block(name, head, records, info, links=False):
         md.extend(["## " + name, info, "| " + " | ".join(head) + " |\n|" + "---|" * len(head)])
-        body.append(f"<section><h2>{escape(name)}</h2><p>{escape(info)}</p>")
+        display = {
+            "运行条件": "四组成绩",
+            "按场景核对用量": "模型用量",
+            "正式实验费用预估": "正式实验预计花多少钱？",
+            "费用口径": "怎么算费用？",
+        }
+        body.append(f"<section><h2>{escape(display.get(name, name))}</h2>")
+        if info:
+            body.append(f"<details><summary>统计说明</summary><p>{escape(info)}</p></details>")
         if not records:
             md.pop()
             body.append("</section>")
@@ -357,7 +362,11 @@ def _render(summary: dict, questions) -> tuple[str, str]:
     template = files("trustqa").joinpath("templates/pilot.html").read_text("utf-8")
     html = Template(template).substitute(
         title=escape(title),
-        note=escape(note),
+        note=(
+            f"两款模型各用两版提示词，收到 {totals['received']} 条回答，已判完 {totals['V']} 条。"
+            if totals["received"] == totals["V"] == plan["planned"]
+            else escape(note)
+        ),
         batch=escape(plan["run_id"]),
         source=escape(plan["source"]),
         body="\n".join(body),

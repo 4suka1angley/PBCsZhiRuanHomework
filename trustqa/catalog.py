@@ -56,9 +56,7 @@ def _source(q: Question) -> str:
             f'target="_blank">{escape(e["source"])} ↗</a>'
             f'<p>{escape(e["locator"])}</p><p class="muted">{escape(edition)}</p>'
         )
-    if q.context:
-        return f'<p class="muted">{escape(e["source"])} · 关键原文已标亮</p>'
-    return f'<p class="muted">{escape(e["source"])} · 仅依据题设判断</p>'
+    return f"<p>{escape(e['source'])}</p>"
 
 
 def _entry(q: Question, review: LabelReview) -> str:
@@ -79,9 +77,9 @@ def _entry(q: Question, review: LabelReview) -> str:
     cases = ""
     if q.expected == "abstain":
         pairs = "".join(f"<li>{escape(item)}</li>" for item in e["alternatives"])
-        cases = f'<div class="cases"><h3>同样符合题设的两种情况</h3><ol>{pairs}</ol></div>'
+        cases = f'<div class="cases"><h3>两种情况都说得通</h3><ol>{pairs}</ol></div>'
     reviewer = "Codex 自查" if review.method == "codex" else "人工复查"
-    acceptable = "拒答示例" if q.expected == "abstain" else "接受的变体"
+    acceptable = "拒答示例" if q.expected == "abstain" else "也可以这样答"
     short = "无唯一答案" if review.answer is None else review.answer
     return (
         f'<article id="item-{escape(q.id)}" class="{q.expected}">'
@@ -90,17 +88,18 @@ def _entry(q: Question, review: LabelReview) -> str:
         f"<h2>{escape(q.question)}</h2>{body}"
         '<div class="annotation">'
         f'<div class="result"><h3>{heading}</h3><strong>{escape(result)}</strong>{premise}</div>'
-        f"<section><h3>判定依据</h3><p>{escape(e['basis'])}</p>{cases}"
-        f'<div class="citation">{_source(q)}</div></section>'
-        '<details class="rules"><summary>评分细则与可接受表述</summary><dl>'
-        + _pair("应满足", "／".join(rules["required"]))
+        f"<section><h3>为什么</h3><p>{escape(e['basis'])}</p>{cases}"
+        "</section>"
+        '<details class="rules"><summary>评分标准和出处</summary><dl>'
+        + _pair("要答出", "／".join(rules["required"]))
         + _pair("不接受", "／".join(rules["forbidden"]))
         + _pair(acceptable, " · ".join(examples))
-        + '</dl></details><section class="check">'
-        f"<h3>{reviewer}<span>复查结论　{escape(short)}</span></h3>"
+        + "</dl>"
+        f'<div class="citation">{_source(q)}</div><section class="check">'
+        f"<h3>{reviewer}<span>{escape(short)}</span></h3>"
         f"<p>{escape(review.note)}</p></section>"
         f'<p class="foot">同源编号　<code>{escape(q.family_id)}</code></p>'
-        "</div></article>"
+        "</details></div></article>"
     )
 
 

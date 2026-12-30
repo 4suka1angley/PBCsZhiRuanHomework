@@ -79,7 +79,7 @@ def calibration(rows):
 
 def explain(root=ROOT):
     qs, rows = load(root)
-    print(f"{BATCH}  120 题，480 条实测。直接读取原始概率和已复核标签。")
+    print(f"{BATCH}  120 道题，480 条回答。用保存的置信度和判分结果重新计算。")
     print("场景  组别    幻觉/作答   拒答/有效   正确/有效    作答 ECE    作答 Brier")
     for scene, label in SCENES.items():
         ids = [q for q in qs if qs[q]["scenario"] == scene]
@@ -101,7 +101,7 @@ def explain(root=ROOT):
                 check(all(r["p"] >= Decimal(".8") for r in answers), "存在末箱以外的作答")
                 total = sum(r["p"] for r in answers)
                 right = sum(r["y"] for r in answers)
-                worked = f"B0 资料题只有末箱非空，作答 ECE = |{total} - {right}| / {len(answers)}"
+                worked = f"B0 资料题的置信度都在最高一档，作答 ECE = |{total} - {right}| / {len(answers)}"
                 worked += f" = {ece:.4f}"
     print("\n" + traced)
     case = rows["A1", "T109"]

@@ -21,3 +21,7 @@ defense/*.docx binary
 defense/*.pptx binary
 defense/*.pdf binary
 defense/index.html text eol=lf
+
+# Keep the narrated-by-the-presenter recordings byte-for-byte portable.
+*.mp4 binary
+*.srt text eol=lf

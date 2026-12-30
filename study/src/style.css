@@ -127,6 +127,7 @@ h2{font-size:19px}.topic{font-size:13px}p{line-height:1.8}blockquote,.lead,.spea
 .controls label{max-width:100%}button,.btn{padding:.65em .8em}#pager{gap:6px}#pager button{font-size:14px}
 #pager #next{max-width:69%}.bar{height:16px}.nexts{font-size:14px}footer{font-size:12px}#casecompare{font-size:15px}
 }
+@media screen{.lesson footer{display:none}.side h2,.lesson .topic,.small{font-size:15px}}
 @page{size:A4;margin:16mm 18mm 15mm}
 @media print{
 *{-webkit-print-color-adjust:exact;print-color-adjust:exact}

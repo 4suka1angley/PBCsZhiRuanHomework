@@ -4,9 +4,20 @@
 
 报告厅发出 210 张入场券，实际来了多少人？千问第一次回答“210”，加上核对证据的提醒后，第二次回答“无法确定”。它两次都报了 95% 的把握。本项目用 120 道中文题比较 DeepSeek 和千问，检查模型会不会编造事实、何时拒答，以及自报的把握和实际成绩差多少。
 
-**[下载完整交付包](https://github.com/4suka1angley/PBCsZhiRuanHomework/raw/refs/heads/main/output/phase6/TrustQA-stage6-v1.0.1.zip)**　[校验值](https://github.com/4suka1angley/PBCsZhiRuanHomework/blob/main/output/phase6/TrustQA-stage6-v1.0.1.zip.sha256)　[查看实验汇总表](reports/test5-20261229/metrics.csv)
+**[下载完整交付包](https://github.com/4suka1angley/PBCsZhiRuanHomework/raw/refs/heads/main/output/phase6/TrustQA-stage6-v1.0.2.zip)**　[校验值](https://github.com/4suka1angley/PBCsZhiRuanHomework/blob/main/output/phase6/TrustQA-stage6-v1.0.2.zip.sha256)　[查看实验汇总表](reports/test5-20261229/metrics.csv)
 
-完整解压后，双击 [`defense/index.html`](defense/index.html)。课堂模式可查模型原话和逐题判分，排练模式可计时或抽取 40 道追问。直接下载仓库或克隆也能离线演示。浏览 HTML 和 PDF 不需要密钥、网络或 Python。
+完整解压后，双击 [`defense/index.html`](defense/index.html)。点题号就能看模型原话和判分理由，还可以计时练习五分钟讲稿、抽选 40 道追问。直接下载仓库或克隆也能离线演示。浏览 HTML 和 PDF 不需要密钥、网络或 Python。
+
+### 两段无声录屏
+
+| 视频 | 时长 | 讲了什么 | 配音稿 |
+|---|---:|---|---|
+| [系统演示 MP4](https://github.com/4suka1angley/PBCsZhiRuanHomework/raw/refs/heads/main/videos/system.mp4) | 07:14 | 模型说题目没给编号。打开第 93 题，找原话、看判分，再用本地记录重算幻觉率。 | [按时间看稿](videos/system.md) |
+| [PPT 讲解 MP4](https://github.com/4suka1angley/PBCsZhiRuanHomework/raw/refs/heads/main/videos/presentation.mp4) | 11:53 | 发券数能说明到场人数吗？从这道题讲到两款模型的差距和置信度。 | [按时间看稿](videos/presentation.md) |
+
+两段视频都带字幕。每句话下方的白条从左往右走，走到头就说完这一句。解压后打开 [配音练习页](videos/index.html)，可以点选一句反复练。[字幕和分段时间](videos/README.md)
+
+### 答辩材料
 
 - **正式课程报告**　[14 页 PDF](defense/课程报告.pdf)　[可编辑 Word](defense/课程报告.docx)
 - **答辩演示**　[10 页主讲和 5 页备查，含讲者备注](defense/答辩演示.pptx)　[投影备用 PDF](defense/答辩演示.pdf)

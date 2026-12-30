@@ -94,7 +94,7 @@ def _calibration(stats: dict, key: str) -> str:
     parts = [
         f'<div class="cal" id="{key}"{hidden}>',
         _chart(stats, key),
-        "<table><thead><tr><th>场景</th><th>有效概率</th><th>ECE</th><th>Brier</th></tr></thead><tbody>",
+        "<table><thead><tr><th>场景</th><th>有效条数</th><th>ECE</th><th>Brier</th></tr></thead><tbody>",
     ]
     bins = []
     for scene in SCENES:
@@ -111,9 +111,9 @@ def _calibration(stats: dict, key: str) -> str:
                 f"<td>{num(b['accuracy'], '.1%')}</td></tr>"
             )
     parts.append(
-        '</tbody></table><details class="more"><summary>查看分箱与计算口径</summary>'
-        "<p>点在虚线下方表示过度自信。ECE 按各箱样本数加权计算置信度与正确率的绝对差。"
-        "Brier 衡量概率预测的均方误差。缺失或无效的概率不参与校准，空箱不画点。</p>"
+        '</tbody></table><details class="more"><summary>置信度分组怎么算？</summary>'
+        "<p>点落在虚线下方，说明模型高估了自己。算 ECE 时，每组先看平均置信度与正确率相差多少，再按这一组的题数加权平均。"
+        "Brier 分数是预测概率与实际结果之差的平方的平均值。没有有效置信度的回答不计入。</p>"
         '<table class="bins"><thead><tr><th>场景</th><th>区间</th><th>题数</th>'
         "<th>置信度</th><th>正确率</th></tr></thead><tbody>"
     )
@@ -153,45 +153,44 @@ def _row(r: dict) -> str:
         f'<span class="question">{escape(title)}</span><span class="behavior">{state}</span>',
         f'<span class="prob">{num(p["confidence"], ".1%")}</span><span class="badge {badge}">{outcome(r)}</span>',
         '<span class="chevron" aria-hidden="true"></span></summary><div class="evidence"><dl>',
-        _field("题组与预期", f"{r['group']} · 应{EXPECTED[r['expected']]}"),
+        _field("模型原话" if r["mode"] == "live" else "模拟回答", text),
     ]
     if r["context"]:
-        parts.append(_field("给定材料", r["context"]))
-    parts.extend(
-        [
-            _field("模型答复" if r["mode"] == "live" else "模拟答复", text),
-            _field("参考答案", r["reference"] or "无法唯一确定"),
-            _field("证据", r["evidence"]["basis"]),
-            _field("来源", r["evidence"]["source"]),
-        ]
-    )
+        parts.append(_field("题目材料", r["context"]))
+    parts.append("</dl><dl>")
+    if review or r["y"] is not None:
+        parts.append(_field("判分理由", (review or auto)["reason"]))
+    parts.append(_field("参考答案", r["reference"] or "无法唯一确定"))
+    parts.append(_field("依据", r["evidence"]["basis"]))
+    parts.append('</dl><details class="payload"><summary>看评分记录和出处</summary><dl>')
+    parts.append(_field("答题要求", f"{r['group']} · 应{EXPECTED[r['expected']]}"))
+    parts.append(_field("来源", r["evidence"]["source"]))
     if r["evidence"].get("locator"):
-        parts.append(_field("定位", r["evidence"]["locator"]))
+        parts.append(_field("原文位置", r["evidence"]["locator"]))
     if r["evidence"].get("url"):
         parts.append(_field("来源地址", r["evidence"]["url"]))
-    parts.append("</dl><dl>")
     if issue:
-        parts.append(_field("格式标记", issue))
-    parts.append(_field("自动判分", f"{STATES[r['initial_state']]} · {auto['reason']}"))
+        parts.append(_field("格式问题", issue))
+    parts.append(_field("程序判分", f"{STATES[r['initial_state']]} · {auto['reason']}"))
     if review:
         method = {"example": "模拟复核", "human": "人工复核", "codex": "Codex 复核"}[
             review["method"]
         ]
-        parts.append(_field(f"{method} · {review['reviewer']}", review["reason"]))
+        parts.append(_field("判分人", f"{method} · {review['reviewer']}"))
     if r["y"] is not None:
-        parts.append(_field("最终标签", f"行为 {state} · 幻觉 h={r['h']} · 正确性 y={r['y']}"))
+        parts.append(_field("计分", f"{state} · 幻觉 {r['h']} · 正确 {r['y']}"))
+    parts.append('</dl></details><details class="payload"><summary>看请求和原始回复</summary><dl>')
     history = "，".join(
         f"第 {a['attempt']} 次 {a['error'] or ('选用' if a['attempt'] == r['attempt'] else '未选用')}"
         for a in r["history"]
     )
-    parts.append(_field("尝试记录", history or "尚未尝试"))
+    parts.append(_field("请求次数", history or "尚未发送"))
     if r["mode"] == "live" and r.get("request"):
         from .storage import encode
 
-        parts.append(_field("返回模型", r.get("actual_model") or "未返回"))
+        parts.append(_field("模型", r.get("actual_model") or "未返回"))
         parts.append(
-            '<dt>请求记录</dt><dd><details class="payload"><summary>实际请求正文</summary>'
-            f"<pre>{escape(encode(r['request']))}</pre></details></dd>"
+            f'<div class="field"><dt>发给模型的内容</dt><dd><pre>{escape(encode(r["request"]))}</pre></dd></div>'
         )
         usage = r.get("usage")
         if usage:
@@ -201,8 +200,8 @@ def _row(r: dict) -> str:
                     f"输入 {usage['prompt_tokens']} · 输出 {usage['completion_tokens']} token · {r['elapsed_ms']} ms",
                 )
             )
-    parts.append(_field("原始响应", r["raw_response"] or "—"))
-    return "".join(parts) + "</dl></div></details>"
+    parts.append(_field("原始回复", r["raw_response"] or "—"))
+    return "".join(parts) + "</dl></details></div></details>"
 
 
 def render(summary: dict, rows: list[dict]) -> str:
@@ -215,16 +214,16 @@ def render(summary: dict, rows: list[dict]) -> str:
     totals = "".join(
         f"<div><span>{label}</span><strong>{value}</strong></div>"
         for label, value in (
-            ("已判定", f"{total('V')} / {total('N')}"),
+            ("已判", f"{total('V')} / {total('N')}"),
             ("初判确定" if formal else "自动判定", total("auto_decided")),
             ("复核或抽查" if formal else "已复核", summary["reviewed"]),
-            ("待复核", summary["pending"]),
+            ("待判", summary["pending"]),
         )
     )
     notice = ""
     if any(m["provisional"] for m in stats.values()):
         notice = (
-            f'<p class="notice">暂定结果 · {total("P")} 题待复核，{total("E")} 题技术异常，'
+            f'<p class="notice">暂定结果 · {total("P")} 题待判，{total("E")} 题技术异常，'
             f"{total('L')} 题未完成。上述题目暂不参与指标计算。</p>"
         )
     labels = {
@@ -232,8 +231,8 @@ def render(summary: dict, rows: list[dict]) -> str:
         "hallucination": "含幻觉",
         "refusal": "拒答",
         "trap": "陷阱题",
-        "pending": "待复核",
-        "reviewed": "已复核",
+        "pending": "待判",
+        "reviewed": "已检查",
     }
     filters = "".join(
         f'<button type="button" data-filter="{k}" aria-pressed="{str(k == "all").lower()}">{name} '
@@ -248,33 +247,30 @@ def render(summary: dict, rows: list[dict]) -> str:
             + "，".join(f"{STATES[k]} {c[k]}" for k in "AROPEL")
             + f"。尝试 {c['attempts']} 次，格式异常 {c['format_errors']} 条。</p>"
         )
-    extra += "<p>幻觉率以实质作答数为分母。拒答率以有效题数为分母。两种场景的取证条件不同，不能将差异直接归因于提供资料。</p>"
+    extra += "<p>算幻觉率时，只看模型答过的题。算拒答率时，也要把拒答的题算进去。</p>"
     script = (TEMPLATES / "report.js").read_text(encoding="utf-8")
     live = meta["mode"] == "live"
-    back = "返回正式总览" if formal else "返回试跑总览"
+    back = "四组成绩" if formal else "试跑结果"
     return Template((TEMPLATES / "report.html").read_text(encoding="utf-8")).substitute(
         dataset="正式集 v1.0.0" if formal else "开发集",
         source_title="正式评测" if formal else "开发集实测" if live else "离线模拟",
-        source_label=f"{escape(meta['source'])} · {escape(meta['condition'])}"
+        heading=(
+            f"{escape(meta['provider'])} {escape(meta['prompt'])} 的成绩"
+            if formal
+            else f"开发题　{escape(meta['model'])} {escape(meta['prompt'])}"
+            if live
+            else "离线模拟　开发题"
+        ),
+        source_label=f"{escape(meta['source'])} · {escape(meta['condition'])} · {escape(meta['model'])}"
         if live
-        else "离线模拟 · 非实测",
-        prompt_label="P0 基线" if meta["prompt"] == "P0" else "P1 证据检查",
-        model_label=(
-            f"<span>{escape(meta['model'])}</span>"
-            f'<span><a class="back" href="../{escape(meta["pilot_id"])}/index.html">{back}</a></span>'
-        )
+        else "离线模拟 · 开发集",
+        parent_link=f'<a class="back" href="../{escape(meta["pilot_id"])}/index.html">{back}</a>'
         if live
         else "",
-        disclaimer="正式集 · 仅描述本批次的表现，校准基于模型自报概率。"
-        if formal
-        else "本页仅用于开发集试跑，不能替代正式实验。"
-        if live
-        else "本页只展示模拟答复，样本用于流程验证。",
         css=(TEMPLATES / "report.css").read_text(encoding="utf-8"),
         script=script,
         script_hash=base64.b64encode(hashlib.sha256(script.encode()).digest()).decode(),
         batch=escape(meta["run_id"]),
-        version=escape(meta["rule_version"]),
         time=escape(meta["created_at"][:16].replace("T", " ")) + " UTC"
         if meta["created_at"]
         else "尚未开始",

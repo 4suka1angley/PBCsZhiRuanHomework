@@ -29,7 +29,10 @@
     get("position").textContent = (position + 1) + " / " + list.length;
     get("prev").disabled = position <= 0;
     get("next").disabled = position < 0 || position === list.length - 1;
+    const compare = get("compare");
+    compare.hidden = !active || get("blind").checked;
     if (!active) return;
+    compare.hash = active.id;
     const hash = "#" + active.id;
     if (location.hash !== hash) {
       try { history.replaceState(null, "", hash); } catch { /* Some local previews are read-only. */ }
@@ -62,7 +65,7 @@
         || (trapsOnly && data.trap !== "1") || !r.text.includes(text);
       return !r.link.hidden;
     });
-    get("count").textContent = "匹配 " + list.length + " 题";
+    get("count").textContent = "共 " + list.length + " 道题";
     show(keep && list.includes(active) ? active : list[0]);
   }
 

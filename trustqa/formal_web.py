@@ -56,24 +56,23 @@ def render(summary, questions, groups):
     script = (TEMPLATES / "experiment.js").read_text("utf-8")
     style = (TEMPLATES / "experiment.css").read_text("utf-8")
     links = "".join(
-        f'<a href="../{escape(plan["conditions"][code]["run_id"])}/index.html">{code} 明细 ↗</a>'
+        f'<a href="../{escape(plan["conditions"][code]["run_id"])}/index.html">'
+        f"{escape(plan['conditions'][code]['provider'])} {escape(plan['conditions'][code]['prompt'])} 详情</a>"
         for code in CONDITIONS
     )
     review = summary["review"]
     complete = not (totals["E"] + totals["L"] + totals["P"] + review["remaining"])
-    status = "全部判定完成" if complete else "部分结果 · 待核验"
     return Template((TEMPLATES / "experiment.html").read_text("utf-8")).substitute(
         script_hash=base64.b64encode(hashlib.sha256(script.encode()).digest()).decode(),
         data=encoded,
         script=script,
         css=style,
         batch=escape(plan["run_id"]),
-        state=status,
         notice=""
         if complete
         else (
-            f'<div class="notice">待判 {totals["P"]}，技术异常 {totals["E"]}，未完成 {totals["L"]}，'
-            f"复核及抽查队列还剩 {review['remaining']} 条。未决题不参与正式对照。</div>"
+            f'<div class="notice">部分结果　{totals["P"]} 条待判，{totals["E"]} 次出错，{totals["L"]} 条未完成。'
+            f"还有 {review['remaining']} 条要检查。只比较两边都判完的题。</div>"
         ),
         n=totals["V"],
         planned=plan["planned"],

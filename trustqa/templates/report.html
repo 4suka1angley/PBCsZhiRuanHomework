@@ -9,32 +9,32 @@
 </head>
 <body>
 <header><div class="wrap bar">
-  <a class="brand" href="#overview" aria-label="TrustQA 首页"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
-    <rect width="32" height="32" rx="9" fill="#294ed0"/><path d="M7 9h18M16 9v15M8 17l5 5L24 12" fill="none" stroke="white" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
-  </svg>TrustQA</a>
-  <nav aria-label="报告导航"><a href="#overview">评测概览</a><a href="#audit">逐题审计</a></nav>
-  <div class="mode"><span></span>$source_label</div>
+  <a class="brand" href="../../defense/index.html">Trust<span>QA</span></a>
+  <nav aria-label="报告导航"><a href="#overview">成绩</a><a href="#audit">逐题看回答</a></nav>
+  $parent_link
   <button id="print" class="minor" type="button"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8V3h12v5M6 18H3V8h18v10h-3M6 14h12v7H6zM17 11h1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>打印报告</button>
 </div></header>
 <main id="overview" class="wrap">
   <div class="intro">
-    <div><h1>可信问答评测报告</h1>
-      <div class="metadata"><span>$dataset</span><span>$prompt_label</span>$model_label<span>$time</span><span>$batch</span></div>
-    </div>
-    <div class="totals">$totals</div>
+    <h1>$heading</h1>
+    <details class="record"><summary>实验记录</summary>
+      <p>$source_label</p>
+      <p>$dataset　$batch　$time</p>
+      <div class="totals">$totals</div>
+    </details>
   </div>
   $notice
   <div class="overview">
     <section class="card scores" aria-labelledby="compare-title">
-      <div class="card-head"><h2 id="compare-title">场景对照</h2><span class="hint">点击指标数值查看对应题目</span></div>
+      <div class="card-head"><h2 id="compare-title">闭卷题和资料题</h2></div>
       $rates
-      <details class="more"><summary>更多指标与计数</summary>$extra</details>
+      <details class="more"><summary>看其他指标</summary>$extra</details>
     </section>
     <section class="card reliability" aria-labelledby="cal-title">
       <div class="card-head"><h2 id="cal-title">置信校准</h2>
         <div class="switch" role="group" aria-label="校准范围">
-          <button type="button" data-target="answer_calibration" aria-pressed="true">实质作答</button>
-          <button type="button" data-target="decision_calibration" aria-pressed="false">全体决策</button>
+          <button type="button" data-target="answer_calibration" aria-pressed="true">只算作答</button>
+          <button type="button" data-target="decision_calibration" aria-pressed="false">加上拒答</button>
         </div>
       </div>
       $calibration
@@ -42,9 +42,9 @@
   </div>
   <section class="card audit" id="audit" aria-labelledby="audit-title">
     <div class="audit-head">
-      <h2 id="audit-title">逐题审计 <span id="visible" aria-live="polite">$count 题</span></h2>
+      <h2 id="audit-title">逐题看回答 <span id="visible" aria-live="polite">$count 题</span></h2>
       <div class="controls">
-        <select aria-label="选择场景" id="scene"><option value="">全部场景</option><option value="closed">闭卷知识</option><option value="grounded">给定资料</option></select>
+        <select aria-label="选择题目" id="scene"><option value="">全部题目</option><option value="closed">闭卷题</option><option value="grounded">资料题</option></select>
         <label class="search"><svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.2" cy="8.2" r="5.9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12.8 12.8l5 5" stroke="currentColor" stroke-width="1.8"/></svg><input type="search" id="search" autocomplete="off" aria-label="搜索题目与答复" placeholder="搜索题号或关键词"></label>
       </div>
     </div>
@@ -54,14 +54,13 @@
         <button type="button" id="top"></button>
         <button type="button" id="base"></button>
       </div>
-      <button id="clearScope" type="button">退出指标筛选</button>
+      <button id="clearScope" type="button">清除筛选</button>
     </div>
     <div class="filters" role="group" aria-label="判分筛选">$filters</div>
-    <div class="rowhead line"><span>题号</span><span>场景</span><span>问题</span><span>行为</span><span>置信度</span><span>判定</span></div>
+    <div class="rowhead line"><span>题号</span><span>场景</span><span>问题</span><span>作答情况</span><span>置信度</span><span>结果</span></div>
     <div id="rows">$rows</div>
     <p id="empty" hidden>没有符合当前条件的题目。<button id="reset" type="button">重置筛选</button></p>
   </section>
-  <footer><span>TrustQA · $version</span><span>$disclaimer</span></footer>
 </main>
 <script>$script</script>
 </body>

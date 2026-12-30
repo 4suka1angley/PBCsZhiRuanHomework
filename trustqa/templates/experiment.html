@@ -4,73 +4,79 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-$script_hash'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
-<title>可信问答 · 正式实验 $batch</title>
+<title>四组成绩 · TrustQA · $batch</title>
 <style>$css</style>
 </head>
-<body>
+<body id="top">
 <header>
-<div class="wrap nav">
-<a href="#top" class="brand"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#294ed0"/><path d="M7 9h18M16 9v15M8 17l5 5L24 12" fill="none" stroke="white" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/></svg>TrustQA</a>
-<nav><a href="#metrics">场景指标</a><a href="#comparison">配对对照</a><a href="#cases">同题查证</a><a href="#trace">实验记录</a></nav>
-<span class="source">真实 API · 正式集</span><a class="quiet" href="report.md">书面报告 ↗</a>
-</div>
+  <div class="wrap nav">
+    <a href="../../defense/index.html" class="brand">Trust<span>QA</span></a>
+    <nav aria-label="实验结果"><a href="#top">四组成绩</a><a href="#comparison">同题对比</a><a href="#cases">查模型原话</a><a href="#trace">实验记录</a></nav>
+    <a href="../../docs/question-bank.html" class="bank">浏览题库</a>
+  </div>
 </header>
-<main class="wrap" id="top">
-<noscript>交互图表需要 JavaScript。可直接阅读<a href="report.md">书面报告</a>及以下单组明细。</noscript>
-<section class="hero">
-<div><p class="eyebrow">智能软件概论　 /　 可信问答评测</p>
-<h1>双模型 × 双提示词<span>正式实验</span></h1>
-<p class="sub">题库 v1.0.0　·　120 道独立题　·　$batch</p></div>
-<div class="totals"><span>$state</span><strong>$n <small>/ $planned</small></strong><span>有效答复 / 计划位置</span></div>
-</section>
-$notice
-<div class="toolbar">
-  <div class="switch" role="group" aria-label="切换全部视图的评测场景">
-    <button type="button" data-scene="closed" aria-pressed="true">闭卷知识 <span>60</span></button>
-    <button type="button" data-scene="grounded" aria-pressed="false">给定资料 <span>60</span></button>
+<main class="wrap">
+  <noscript>浏览器已关闭脚本。可以直接看<a href="report.md">实验报告</a>。</noscript>
+  <div class="hero">
+    <h1>DeepSeek 和千问答得怎么样？</h1>
+    <p>P0 是原来的提示词，P1 多加了一句，提醒模型先看题目的前提和证据。</p>
   </div>
-  <span id="scope"></span>
-</div>
-<section id="metrics" class="panel">
-  <div class="heading"><h2>四组表现</h2><span class="hint">点击组别查看指标分母、可靠性图和原始答复</span></div>
-  <div id="matrix" class="scroll"></div>
-  <p class="legend">幻觉率以实质作答为分母，拒答率以有效答复为分母。误拒率只看应作答或纠错的题目。ECE 与 Brier 越小越好。</p>
-  <details><summary>查看高置信错误与拒答标记</summary><div class="scroll" id="diagnostics"></div><p class="note">包括作答和拒答。动作标记只检查是否拒答与正文是否一致。可在同题查证中筛选对应案例。</p></details>
-  <details><summary>查看题型分组与陷阱题表现</summary><div class="scroll" id="strata"></div></details>
-</section>
-<section id="comparison" class="panel">
-  <div class="heading"><h2>同题配对</h2><span class="hint" id="paired"></span></div>
-  <p class="effects" id="effects"></p>
-  <div class="pairbar" id="pairbar" role="group" aria-label="对照条件"></div>
-  <p class="note" id="question"></p>
-  <div class="changes" id="changes"></div>
-  <div class="two">
-    <div><h3>幻觉与作答覆盖率</h3><div id="overlap"></div></div>
-    <div><h3>校准对照</h3><div id="cal"></div></div>
+  $notice
+  <div class="toolbar">
+    <div class="switch" role="group" aria-label="选择题目">
+      <button type="button" data-scene="closed" aria-pressed="true">闭卷题 <span>60</span></button>
+      <button type="button" data-scene="grounded" aria-pressed="false">资料题 <span>60</span></button>
+    </div>
+    <span id="scope"></span>
   </div>
-  <details><summary>查看配对范围与排除原因</summary><p class="note" id="excluded"></p></details>
-</section>
-<section id="cases" class="panel">
-  <div class="heading"><h2>同题查证</h2><span class="hint">高亮当前配对的两组，点击组别查看完整判分</span></div>
-  <div class="controls">
-    <input type="search" id="search" placeholder="输入题号或关键词" aria-label="搜索题号、题干、材料与答复">
-    <select id="filter" aria-label="筛选案例"></select>
-    <button id="clear" type="button" class="quiet">重置</button>
-    <span id="matches" aria-live="polite"></span>
-  </div>
-  <div class="browse">
-    <div id="list" aria-label="符合条件的题目"></div>
-    <article id="focus"></article>
-  </div>
-</section>
-<section class="panel" id="trace">
-  <div class="heading"><h2>实验记录</h2><span class="hint">真实答复 · 离线查看</span></div>
-  <p class="note">$requests 次请求，$protocol 份符合输出协议，$checks 份经过复核或抽查。已知用量 $tokens token，按高峰价估算 $cost 元，实际费用以服务商账单为准。</p>
-  <p class="note" id="audit"></p>
-  <div class="exports">$links</div>
-  <div class="exports"><a href="metrics.csv">指标 CSV</a><a href="bins.csv">置信分箱</a><a href="pairs.csv">配对计数</a><a href="transitions.csv">逐题变化</a><a href="checks.csv">复核与抽查</a><a href="blind.jsonl" download>隐去来源的答复</a><a href="usage.csv">请求用量</a><a href="summary.json">完整汇总</a></div>
-</section>
-<footer>仅描述本批题目与运行条件下的观察。模型别名、服务端参数和题目分布均可能影响结果。</footer>
+  <section id="metrics" class="panel" aria-label="四组成绩">
+    <div id="matrix" class="scroll matrix"></div>
+    <details><summary>这些数怎么算？</summary>
+      <p>幻觉率只看给出答案的题，拒答率和正确率还要算上拒答。题目缺少条件时，指出缺什么也算答对。</p>
+      <p>ECE 衡量模型说的把握和实际正确率差多少。Brier 分数衡量它给的概率和实际结果差多少。上表两项都只看作答，数值越小越好。</p>
+      <div id="more" class="scroll"></div>
+    </details>
+    <details><summary>有九成把握还答错的有多少？</summary><div class="scroll" id="diagnostics"></div></details>
+    <details><summary>按题型看成绩</summary><div class="scroll" id="strata"></div></details>
+  </section>
+  <section id="comparison" class="panel">
+    <h2>同一道题，谁答对了？</h2>
+    <div class="pairbar" id="pairbar" role="group" aria-label="选择要比较的两组"></div>
+    <p id="question"></p>
+    <div class="changes" id="changes"></div>
+    <details><summary>只比两边都答过的题</summary><div id="overlap"></div></details>
+    <details><summary>对比校准误差</summary><div id="cal"></div></details>
+    <details><summary>哪些题算进去了？</summary><div id="excluded"></div></details>
+  </section>
+  <section id="cases" class="panel">
+    <div class="heading">
+      <h2>模型原话</h2>
+      <div class="controls">
+        <input type="search" id="search" placeholder="搜题号或关键词" aria-label="搜索题号、问题、材料或回答">
+        <select id="filter" aria-label="筛选题目"></select>
+        <button id="clear" type="button">重置</button>
+      </div>
+    </div>
+    <div class="browse">
+      <div class="sidebar"><div id="matches" aria-live="polite"></div><div id="list" aria-label="符合条件的题目"></div></div>
+      <article id="focus"></article>
+    </div>
+  </section>
+  <section class="panel" id="trace">
+    <div class="heading"><h2>实验记录</h2><a href="report.md">实验报告</a></div>
+    <p>实验共发出 $requests 次请求，$protocol 条回答符合格式要求。计划收集 $planned 条回答，已判完 $n 条。</p>
+    <p id="audit"></p>
+    <div class="exports">$links</div>
+    <details><summary>模型、用量和费用</summary>
+      <p id="models"></p>
+      <p>记录到 $tokens 个 token。按高峰价估算约 $cost 元，实际费用看账单。</p>
+      <p>真实 API　$batch</p>
+      <a href="usage.csv">下载用量表</a>
+    </details>
+    <details><summary>下载数据</summary><div class="exports">
+      <a href="metrics.csv">成绩表</a><a href="bins.csv">置信度分组</a><a href="pairs.csv">同题统计</a><a href="transitions.csv">逐题变化</a><a href="checks.csv">判分记录</a><a href="blind.jsonl" download>匿名回答</a><a href="summary.json">全部统计</a>
+    </div></details>
+  </section>
 </main>
 <script type="application/json" id="dataset">$data</script>
 <script>$script</script>
